@@ -162,10 +162,14 @@ test('all pages use component descriptions without duplicate authored help', asy
 		).toHaveCount(0);
 		for (const section of await page.locator('.demo-section').all()) {
 			await expect(
-				section.locator('.code-demo-pair > :is(pre, micro-lighter)'),
+				section.locator(
+					'.code-demo-pair > tabbed-interface[data-demo-tabs] > :is(pre, micro-lighter)',
+				),
 			).toHaveCount(1);
 			await expect(
-				section.locator('.code-demo-pair > .demo'),
+				section.locator(
+					'.code-demo-pair > tabbed-interface[data-demo-tabs] > .demo',
+				),
 			).toHaveCount(1);
 		}
 	}
@@ -463,8 +467,12 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 	}) => {
 		await demo(page, name);
 		const pair = page.locator('.code-demo-pair').first();
-		const code = pair.locator(':scope > micro-lighter');
-		const live = pair.locator(':scope > .demo');
+		const code = pair.locator(
+			':scope > tabbed-interface[data-demo-tabs] > micro-lighter',
+		);
+		const live = pair.locator(
+			':scope > tabbed-interface[data-demo-tabs] > .demo',
+		);
 		await page.setViewportSize({ width: 1280, height: 900 });
 		expect((await code.boundingBox()).x).toBeLessThan(
 			(await live.boundingBox()).x,
