@@ -50,6 +50,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 	get description(): string;
 	set description(value: string | null | undefined);
 
+	/** Allows over-limit editing while custom validity blocks validated submission. */
 	get overrun(): boolean;
 	set overrun(value: boolean);
 
@@ -66,6 +67,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 	get labelMany(): string | null;
 	set labelMany(value: string | null | undefined);
 
+	/** Accessible overrun label and custom validation message template. */
 	get overrunLabel(): string;
 	set overrunLabel(value: string | null | undefined);
 	get overrunLabelZero(): string | null;

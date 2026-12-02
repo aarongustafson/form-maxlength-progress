@@ -51,6 +51,7 @@
 						{
 							"kind": "field",
 							"name": "overrun",
+							"description": "Allows over-limit editing while preserving native submission validation through an ownership-tracked custom error.",
 							"type": { "text": "boolean" },
 							"attribute": "overrun"
 						},
@@ -93,6 +94,7 @@
 						{
 							"kind": "field",
 							"name": "overrunLabel",
+							"description": "Overrun counter label and custom validation message template; plural-category overrides apply to both.",
 							"type": { "text": "string" },
 							"attribute": "overrun-label"
 						},
@@ -206,13 +208,13 @@
 						},
 						{
 							"name": "overrun",
-							"description": "Enables overrun only when the exact value is true; fields above the maximum receive aria-invalid=true.",
+							"description": "Enables overrun only when the exact value is true; fields above the maximum receive aria-invalid=true and a localized custom validity error that blocks normal validated submission. Application custom errors take precedence. Recovery, disabling overrun, reassociation, and disconnect clear component-owned errors; form resets resynchronize in the next task.",
 							"type": { "text": "\"true\" | \"false\"" },
 							"default": "false"
 						},
 						{
 							"name": "overrun-label",
-							"description": "Other-category accessible label template used above maxlength.",
+							"description": "Other-category accessible label and native custom validation message template used above maxlength; plural-category overrides apply to both.",
 							"type": { "text": "string" },
 							"default": "{remaining} characters over the max length."
 						},

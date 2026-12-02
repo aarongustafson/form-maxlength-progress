@@ -249,9 +249,32 @@ disconnects. Disabling overrun or disconnecting also restores native
 `maxlength` and the original `data-maxlength` attribute; it doesn’t truncate
 the field’s existing value.
 
-`aria-invalid` doesn’t prevent form submission. The component doesn’t call
-`setCustomValidity()`; applications that need blocking validation should manage
-that behavior separately through custom validation logic.
+Overrun allows extra input while editing, not submission of an over-limit value.
+The component calls the field’s `setCustomValidity()` with its formatted
+`overrun-label` (including plural-category overrides). Normal validated submission,
+`checkValidity()`, and `reportValidity()` fail until the value is within the limit.
+Counts use UTF-16 code units, like native `maxlength`, not grapheme clusters.
+
+The component clears its own custom error on recovery, when overrun is disabled,
+when it is reassociated, or when it disconnects. Authored `pattern`, `required`,
+and other native constraints remain in place. Application custom errors take
+precedence: the component neither replaces them nor clears them during cleanup.
+While overrun is active, it temporarily wraps the field’s `setCustomValidity()`
+method to track application writes, including while disabled or read-only fields
+hide their validation messages. Call this method on the field as usual; cleanup
+restores the original method unless application code has replaced it.
+Clearing an application error reapplies the overrun error if the value is still
+over the limit.
+
+Validation updates on setup, `input`, `change`, composition, and maximum or label
+changes. After a form reset, it updates in the next task, once the browser has
+restored the field’s default value; canceled resets leave the current state intact.
+If you change a field’s `value` in JavaScript, dispatch `input` or `change` afterward.
+
+Native validation bypasses still apply: `novalidate`, a submit button’s
+`formnovalidate`, and `form.submit()` skip interactive validation. Disabled and
+read-only fields follow the browser’s native validation rules. Always enforce
+the limit on the server too.
 
 ## The limit remains in sync
 

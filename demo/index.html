@@ -51,8 +51,9 @@
 				labeled fields keep native <code>maxlength</code> enforcement.
 				After upgrade, the component adds a visible count, a static
 				maximum description for the field, and milestone notifications.
-				Only examples with <code>overrun="true"</code> relax
-				enforcement.
+				Only examples with <code>overrun="true"</code> allow extra input
+				while editing; validated submission still requires a value
+				within the limit.
 			</p>
 			<section id="default-counter">
 				<h2>Default counter</h2>
@@ -104,9 +105,10 @@
 					text after the maximum. The counter reports a positive
 					over-limit amount, and
 					<code>aria-invalid="true"</code> marks the field until its
-					value returns within the limit. This presentation does
-					<strong>not</strong> block form submission; your application
-					must add blocking validation if it needs it.
+					value returns within the limit. The component also sets a
+					localized custom validation message, so normal validated
+					form submission stays blocked until the value is within the
+					limit. Your server should enforce the limit too.
 				</p>
 				<div class="demo-section" id="paste-overrun">
 					<h3>Paste a longer message</h3>
