@@ -33,6 +33,36 @@
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 
 		<main id="main" tabindex="-1">
@@ -55,18 +85,20 @@
 				while editing; validated submission still requires a value
 				within the limit.
 			</p>
-			<section id="default-counter">
+			<section class="demo-section" id="default-counter">
 				<h2>Default counter</h2>
-				<div class="demo-section">
-					<p>
-						Associate the component with the field’s ID using
-						<code>for</code>. An empty field shows “120 characters
-						allowed”; typing changes the visible text to a remaining
-						count. The field’s accessible description still says
-						“120 characters allowed.” Count updates aren’t announced
-						on every keystroke.
-					</p>
-					<div class="code-demo-pair">
+
+				<p>
+					Associate the component with the field’s ID using
+					<code>for</code>. An empty field shows “120 characters
+					allowed”; typing changes the visible text to a remaining
+					count. The field’s accessible description still says “120
+					characters allowed.” Count updates aren’t announced on every
+					keystroke.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -81,6 +113,7 @@
 <mark>&lt;form-maxlength-progress for="message"&gt;
 &lt;/form-maxlength-progress&gt;</mark></code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<div class="maxlength-field">
 								<label for="message">Message</label>
@@ -94,7 +127,7 @@
 								></form-maxlength-progress>
 							</div>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
@@ -119,40 +152,44 @@
 						the exceeded notification, not a near-limit warning.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Example code 2"
-								tabindex="0"
-							><code>&lt;label for="paste-check"&gt;Paste check&lt;/label&gt;
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Example code 2"
+									tabindex="0"
+								><code>&lt;label for="paste-check"&gt;Paste check&lt;/label&gt;
 &lt;code class="sample-text"&gt;This sample jumps beyond the forty character limit.&lt;/code&gt;
 &lt;textarea id="paste-check" maxlength="40"&gt;&lt;/textarea&gt;
 <mark>&lt;form-maxlength-progress
   for="paste-check" overrun="true"
 &gt;&lt;/form-maxlength-progress&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<div class="maxlength-field">
-								<label for="paste-check">Paste check</label>
-								<code class="sample-text"
-									>This sample jumps beyond the forty
-									character limit.</code
-								>
-								<textarea
-									id="paste-check"
-									maxlength="40"
-									rows="3"
-								></textarea>
-								<form-maxlength-progress
-									for="paste-check"
-									overrun="true"
-								></form-maxlength-progress>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<div class="maxlength-field">
+									<label for="paste-check">Paste check</label>
+									<code class="sample-text"
+										>This sample jumps beyond the forty
+										character limit.</code
+									>
+									<textarea
+										id="paste-check"
+										maxlength="40"
+										rows="3"
+									></textarea>
+									<form-maxlength-progress
+										for="paste-check"
+										overrun="true"
+									></form-maxlength-progress>
+								</div>
 							</div>
-						</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="address-autofill">
@@ -164,64 +201,71 @@
 						autofill controls depend on the browser and saved data.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Saved address example code"
-								tabindex="0"
-							><code>&lt;form method="dialog" autocomplete="on"&gt;
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Saved address example code"
+									tabindex="0"
+								><code>&lt;form method="dialog" autocomplete="on"&gt;
   &lt;label for="address-check"&gt;Street address autofill check&lt;/label&gt;
   &lt;input id="address-check" name="street-address"
     autocomplete="street-address" maxlength="40" /&gt;
   <mark>&lt;form-maxlength-progress for="address-check"&gt;
   &lt;/form-maxlength-progress&gt;</mark>
 &lt;/form&gt;</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form method="dialog" autocomplete="on">
-								<div class="maxlength-field">
-									<label for="address-check"
-										>Street address autofill check</label
-									>
-									<input
-										id="address-check"
-										name="street-address"
-										autocomplete="street-address"
-										maxlength="40"
-									/>
-									<form-maxlength-progress
-										for="address-check"
-									></form-maxlength-progress>
-								</div>
-							</form>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form method="dialog" autocomplete="on">
+									<div class="maxlength-field">
+										<label for="address-check"
+											>Street address autofill
+											check</label
+										>
+										<input
+											id="address-check"
+											name="street-address"
+											autocomplete="street-address"
+											maxlength="40"
+										/>
+										<form-maxlength-progress
+											for="address-check"
+										></form-maxlength-progress>
+									</div>
+								</form>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
 
-			<section id="authored-counter-progress">
+			<section class="demo-section" id="authored-counter-progress">
 				<h2>Authored counter and progress</h2>
-				<div class="demo-section">
-					<p>
-						Use <code>counter</code> and <code>progress</code> to
-						reference elements inside the component. The number
-						shows characters remaining; the native progress bar
-						shows how much of the limit you’ve used. Here,
-						<code>proximity-values</code> changes the warning
-						threshold to 60%. The bar uses
-						<code>accent-color: currentColor</code> to follow the
-						counter’s state color, with the browser’s palette in
-						forced colors. See the
-						<a href="../README.md#proximity-states"
-							>proximity reference</a
-						>
-						for stop rules.
-					</p>
-					<div class="code-demo-pair">
+
+				<p>
+					Use <code>counter</code> and <code>progress</code> to
+					reference elements inside the component. The number shows
+					characters remaining; the native progress bar shows how much
+					of the limit you’ve used. Here,
+					<code>proximity-values</code> changes the warning threshold
+					to 60%. The bar uses
+					<code>accent-color: currentColor</code> to follow the
+					counter’s state color, with the browser’s palette in forced
+					colors. See the
+					<a href="../README.md#proximity-states"
+						>proximity reference</a
+					>
+					for stop rules.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -266,6 +310,7 @@
 }
 &lt;/style&gt;</mark></code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<label for="summary">Summary</label>
 							<input id="summary" maxlength="80" />
@@ -283,22 +328,24 @@
 								<progress id="summary-meter"></progress>
 							</form-maxlength-progress>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
-			<section id="french-translation">
+			<section class="demo-section" id="french-translation">
 				<h2>French translation and overrun</h2>
-				<div class="demo-section">
-					<p>
-						Use <code>description</code> to rewrite the empty-field
-						text for your application’s vocabulary, and
-						<code>label</code> for the remaining count. For a
-						translation, also supply plural forms, overrun labels,
-						and milestone messages. This example inherits
-						<code>lang="fr"</code> to choose French plural forms.
-					</p>
-					<div class="code-demo-pair">
+
+				<p>
+					Use <code>description</code> to rewrite the empty-field text
+					for your application’s vocabulary, and
+					<code>label</code> for the remaining count. For a
+					translation, also supply plural forms, overrun labels, and
+					milestone messages. This example inherits
+					<code>lang="fr"</code> to choose French plural forms.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -306,24 +353,25 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Example code 4"
+								aria-label="Exemple de code en français"
+								lang="fr"
+								data-language="html"
 								tabindex="0"
-							><code>&lt;div lang="fr"&gt;
-  &lt;label for="short-note"&gt;Note courte&lt;/label&gt;
-  &lt;textarea id="short-note" maxlength="40"&gt;&lt;/textarea&gt;
-  <mark>&lt;form-maxlength-progress
-    for="short-note"
-    overrun="true"
-    description="{maxlength} caractères maximum"
-    label="{remaining} caractères restants"
-    label-one="{remaining} caractère restant"
-    overrun-label="{remaining} caractères en trop"
-    overrun-label-one="{remaining} caractère en trop"
-    limit-reached-label="Limite de caractères atteinte"
-    limit-exceeded-label="Limite de caractères dépassée"
-  &gt;&lt;/form-maxlength-progress&gt;</mark>
-&lt;/div&gt;</code></pre>
+							><code>&lt;label for="short-note"&gt;Note courte&lt;/label&gt;
+&lt;textarea id="short-note" maxlength="40"&gt;&lt;/textarea&gt;
+<mark>&lt;form-maxlength-progress
+  for="short-note"
+  overrun="true"
+  description="{maxlength} caractères maximum"
+  label="{remaining} caractères restants"
+  label-one="{remaining} caractère restant"
+  overrun-label="{remaining} caractères en trop"
+  overrun-label-one="{remaining} caractère en trop"
+  limit-reached-label="Limite de caractères atteinte"
+  limit-exceeded-label="Limite de caractères dépassée"
+&gt;&lt;/form-maxlength-progress&gt;</mark></code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div
 							class="demo"
 							data-demo-label="Exemple interactif"
@@ -349,26 +397,27 @@
 								></form-maxlength-progress>
 							</div>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
-			<section id="arabic-translation">
+			<section class="demo-section" id="arabic-translation">
 				<h2>Arabic translation and right-to-left layout</h2>
-				<div class="demo-section">
-					<p>
-						Set <code>lang="ar"</code> for Arabic plural selection
-						and <code>dir="rtl"</code> for reading direction. Supply
-						all six plural forms for remaining and overrun counts.
-						Like native <code>maxlength</code>, the component counts
-						UTF-16 code units, not user-perceived characters. See
-						the
-						<a href="../README.md#labels-and-localization"
-							>label reference</a
-						>
-						for templates and fallback rules.
-					</p>
-					<div class="code-demo-pair">
+
+				<p>
+					Set <code>lang="ar"</code> for Arabic plural selection and
+					<code>dir="rtl"</code> for reading direction. Supply all six
+					plural forms for remaining and overrun counts. Like native
+					<code>maxlength</code>, the component counts UTF-16 code
+					units, not user-perceived characters. See the
+					<a href="../README.md#labels-and-localization"
+						>label reference</a
+					>
+					for templates and fallback rules.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -376,9 +425,11 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Example code 5"
+								aria-label="مثال شيفرة بالعربية"
+								lang="ar"
+								data-language="html"
 								tabindex="0"
-							><code>&lt;div lang="ar" dir="rtl"&gt;
+							><code>&lt;div dir="rtl"&gt;
   &lt;label for="arabic-note"&gt;ملاحظة قصيرة&lt;/label&gt;
   &lt;textarea id="arabic-note" maxlength="40"&gt;&lt;/textarea&gt;
   <mark>&lt;form-maxlength-progress
@@ -401,6 +452,7 @@
   &gt;&lt;/form-maxlength-progress&gt;</mark>
 &lt;/div&gt;</code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div
 							class="demo"
 							data-demo-label="مثال تفاعلي"
@@ -435,23 +487,24 @@
 								></form-maxlength-progress>
 							</div>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
-			<section id="notification-events">
+			<section class="demo-section" id="notification-events">
 				<h2>Event handling</h2>
-				<div class="demo-section">
-					<p>
-						Listen for
-						<code>form-maxlength-progress:notification</code> to
-						respond to milestone notifications. Type 10 characters
-						to see the near-limit message below, then reach or
-						exceed 20 to see the high-priority messages. The output
-						shows the latest event; it isn’t a second live
-						announcement.
-					</p>
-					<div class="code-demo-pair">
+
+				<p>
+					Listen for
+					<code>form-maxlength-progress:notification</code> to respond
+					to milestone notifications. Type 10 characters to see the
+					near-limit message below, then reach or exceed 20 to see the
+					high-priority messages. The output shows the latest event;
+					it isn’t a second live announcement.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -486,6 +539,7 @@ document
   );
 &lt;/script&gt;</mark></code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<div class="maxlength-field">
 								<label for="event-message"
@@ -505,22 +559,23 @@ document
 							<pre id="event-output" class="event-output">
 Waiting for a notification milestone…</pre>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
-			<section id="profile-styling">
+			<section class="demo-section" id="profile-styling">
 				<h2>Custom CSS: a profile introduction</h2>
-				<div class="demo-section">
-					<p>
-						A blue panel, rounded field, and pill-shaped counter
-						change the presentation without replacing the native
-						textarea. The counter keeps its resting description and
-						warning colors. These are demo styles, not new component
-						properties. System colors take over in forced-colors
-						mode.
-					</p>
-					<div class="code-demo-pair">
+
+				<p>
+					A blue panel, rounded field, and pill-shaped counter change
+					the presentation without replacing the native textarea. The
+					counter keeps its resting description and warning colors.
+					These are demo styles, not new component properties. System
+					colors take over in forced-colors mode.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -578,6 +633,7 @@ Waiting for a notification milestone…</pre>
 }
 &lt;/style&gt;</mark></code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<div class="maxlength-field editorial-field">
 								<label for="profile-intro"
@@ -594,7 +650,7 @@ Waiting for a notification milestone…</pre>
 								></form-maxlength-progress>
 							</div>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 		</main>
