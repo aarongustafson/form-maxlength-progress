@@ -868,8 +868,8 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		);
 		const owner = this;
 		// Barred controls hide validationMessage; observe external writes as well.
-		const wrapper = function (message) {
-			method.call(this, message);
+		const wrapper = function (...args) {
+			const result = method.apply(this, args);
 			if (this === field && owner._validityState?.wrapper === wrapper) {
 				owner._validationMessage = '';
 				if (!field.validity.customError) {
@@ -881,6 +881,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 					);
 				}
 			}
+			return result;
 		};
 		Object.defineProperty(field, 'setCustomValidity', {
 			configurable: true,

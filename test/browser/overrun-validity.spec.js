@@ -106,6 +106,17 @@ test('preserves authored patterns and application errors through recovery and cl
 	const host = page.locator('form-maxlength-progress');
 	const field = page.getByRole('textbox', { name: 'Code' });
 	await expect(host).toHaveAttribute('data-ready', '');
+	expect(
+		await field.evaluate((node) => {
+			try {
+				node.setCustomValidity();
+			} catch (error) {
+				if (!(error instanceof TypeError)) throw error;
+				return true;
+			}
+			return false;
+		}),
+	).toBe(true);
 	await field.fill('AB');
 	expect(
 		await field.evaluate((node) => ({
