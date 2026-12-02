@@ -655,8 +655,8 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 			this._resetTimer = null;
 			if (!event.defaultPrevented) {
 				this._isComposing = false;
-				this._update();
 			}
+			this._update();
 		}, 0);
 	}
 

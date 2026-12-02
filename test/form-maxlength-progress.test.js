@@ -1038,6 +1038,24 @@ describe('FormMaxlengthProgressElement', () => {
 			expect(field.checkValidity()).toBe(true);
 		});
 
+		it('refreshes an accepted reset even when a later reset is canceled', async () => {
+			const field = createField({ maxlength: 2, value: 'abc' });
+			const form = document.createElement('form');
+			document.body.append(form);
+			form.append(field);
+			await createElement({ for: field.id, overrun: 'true' });
+
+			form.reset();
+			form.addEventListener('reset', (event) => event.preventDefault(), {
+				once: true,
+			});
+			form.dispatchEvent(new Event('reset', { cancelable: true }));
+			await new Promise((resolve) => setTimeout(resolve, 10));
+
+			expect(field.value).toBe('');
+			expect(field.validity.customError).toBe(false);
+		});
+
 		it.each([
 			[null, false],
 			['', false],

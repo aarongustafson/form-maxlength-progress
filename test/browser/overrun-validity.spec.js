@@ -77,6 +77,17 @@ for (const tag of ['input', 'textarea']) {
 		expect(await field.evaluate((node) => node.checkValidity())).toBe(
 			false,
 		);
+		await page.evaluate(() => {
+			const form = document.querySelector('form');
+			form.reset();
+			form.addEventListener('reset', (event) => event.preventDefault(), {
+				once: true,
+			});
+			form.reset();
+		});
+		await expect
+			.poll(() => field.evaluate((node) => node.checkValidity()))
+			.toBe(true);
 	});
 }
 
