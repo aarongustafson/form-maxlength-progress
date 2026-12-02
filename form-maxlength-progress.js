@@ -30,8 +30,8 @@ let generatedId = 0;
  * @attr {string} label - Accessible label template for normal counts.
  * @attr {string} proximity-values - Comma-separated proximity stops.
  * @attr {string} proximity - Current proximity token (component managed).
- * @attr {string} overrun - Enables overrun only when its value is "true".
- * @attr {string} overrun-label - Accessible label template for overrun counts.
+ * @attr {string} overrun - Allows over-limit editing with native submission validation only when its value is "true".
+ * @attr {string} overrun-label - Accessible label and custom validation message template for overrun counts.
  * @attr {string} limit-reached-label - Alert announced when the limit is reached.
  * @attr {string} limit-exceeded-label - Alert announced when the limit is exceeded.
  * @fires form-maxlength-progress:notification - Fired when the component announces a near-limit, reached, or exceeded message.
@@ -67,6 +67,9 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		this._proximityConfig = DEFAULT_PROXIMITY_STOPS;
 		this._maxlengthState = null;
 		this._ariaInvalidState = null;
+		this._validationMessage = '';
+		this._validityState = null;
+		this._resetTimer = null;
 		this._maximum = null;
 		this._refreshScheduled = false;
 		this._descriptionElement = null;
@@ -78,6 +81,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		this._isComposing = false;
 		this._handleInput = this._handleInput.bind(this);
 		this._handleChange = this._handleChange.bind(this);
+		this._handleReset = this._handleReset.bind(this);
 		this._handleCompositionStart = this._handleCompositionStart.bind(this);
 		this._handleCompositionEnd = this._handleCompositionEnd.bind(this);
 		this._handleMutations = this._handleMutations.bind(this);
@@ -114,11 +118,13 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 			childList: true,
 			subtree: true,
 		});
+		document.addEventListener('reset', this._handleReset, true);
 		this._scheduleRefresh();
 	}
 
 	disconnectedCallback() {
 		this._mutationObserver.disconnect();
+		document.removeEventListener('reset', this._handleReset, true);
 		this._teardownField();
 	}
 
@@ -638,6 +644,22 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		this._update({ announce: !this._isComposing });
 	}
 
+	_handleReset(event) {
+		if (!this._field?.form || event.target !== this._field.form) {
+			return;
+		}
+
+		clearTimeout(this._resetTimer);
+		// Native values are reset after the reset event, including its microtasks.
+		this._resetTimer = setTimeout(() => {
+			this._resetTimer = null;
+			if (!event.defaultPrevented) {
+				this._isComposing = false;
+			}
+			this._update();
+		}, 0);
+	}
+
 	_handleCompositionStart() {
 		this._isComposing = true;
 	}
@@ -659,6 +681,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 			? this._formatDescription()
 			: this._formatLabel(remaining);
 		this._syncAriaInvalid(this.overrun && remaining < 0);
+		this._syncValidity(this.overrun && remaining < 0 ? label : '');
 
 		if (this._counter) {
 			const isGenerated = this._counter.hasAttribute(
@@ -810,6 +833,81 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		}
 
 		this._restoreAriaInvalid();
+	}
+
+	_syncValidity(message) {
+		if (!this._validityState) {
+			return;
+		}
+		const field = this._field;
+		const ownsError =
+			this._validationMessage !== '' &&
+			field.validity.customError &&
+			(!field.willValidate ||
+				field.validationMessage === this._validationMessage);
+		if (field.validity.customError && !ownsError) {
+			this._validationMessage = '';
+			return;
+		}
+
+		if (
+			message !== this._validationMessage ||
+			field.validity.customError !== (message !== '')
+		) {
+			this._validityState.method.call(field, message);
+		}
+		this._validationMessage = message;
+	}
+
+	_trackValidity() {
+		const field = this._field;
+		const method = field.setCustomValidity;
+		const descriptor = Object.getOwnPropertyDescriptor(
+			field,
+			'setCustomValidity',
+		);
+		const owner = this;
+		// Barred controls hide validationMessage; observe external writes as well.
+		const wrapper = function (...args) {
+			const result = method.apply(this, args);
+			if (this === field && owner._validityState?.wrapper === wrapper) {
+				owner._validationMessage = '';
+				if (!field.validity.customError) {
+					const remaining = owner._maximum - field.value.length;
+					owner._syncValidity(
+						owner.overrun && remaining < 0
+							? owner._formatLabel(remaining)
+							: '',
+					);
+				}
+			}
+			return result;
+		};
+		Object.defineProperty(field, 'setCustomValidity', {
+			configurable: true,
+			enumerable: descriptor?.enumerable ?? false,
+			writable: true,
+			value: wrapper,
+		});
+		this._validityState = { method, descriptor, wrapper };
+	}
+
+	_restoreValidity() {
+		this._syncValidity('');
+		const { descriptor, wrapper } = this._validityState;
+		if (this._field.setCustomValidity === wrapper) {
+			if (descriptor) {
+				Object.defineProperty(
+					this._field,
+					'setCustomValidity',
+					descriptor,
+				);
+			} else {
+				delete this._field.setCustomValidity;
+			}
+		}
+		this._validityState = null;
+		this._validationMessage = '';
 	}
 
 	_restoreAriaInvalid() {
@@ -980,6 +1078,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 			return;
 		}
 
+		this._trackValidity();
 		this._maxlengthState = {
 			maxlength,
 			dataMaxlength: FormMaxlengthProgressElement._attributeState(
@@ -996,6 +1095,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 			return;
 		}
 
+		this._restoreValidity();
 		this._field.setAttribute('maxlength', this._maxlengthState.maxlength);
 		FormMaxlengthProgressElement._restoreAttribute(
 			this._field,
@@ -1054,6 +1154,8 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 	}
 
 	_teardownField() {
+		clearTimeout(this._resetTimer);
+		this._resetTimer = null;
 		this._field?.removeEventListener('input', this._handleInput);
 		this._field?.removeEventListener('change', this._handleChange);
 		this._field?.removeEventListener(

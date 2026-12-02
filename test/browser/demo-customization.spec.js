@@ -150,7 +150,7 @@ test('custom CSS preserves field semantics, keyboard focus, and reflow', async (
 	).toBe(true);
 });
 
-test('milestones show event details, preserve focus, and do not block form validation', async ({
+test('milestones show event details, preserve focus, and block over-limit submission', async ({
 	page,
 }) => {
 	await page.goto('/demo/index.html');
@@ -193,9 +193,12 @@ test('milestones show event details, preserve focus, and do not block form valid
 			form.requestSubmit();
 			return { valid, submitted };
 		}),
-	).toEqual({ valid: true, submitted: true });
+	).toEqual({ valid: false, submitted: false });
 	await field.fill('x'.repeat(19));
 	await expect(field).not.toHaveAttribute('aria-invalid');
+	expect(await field.evaluate((node) => node.form.checkValidity())).toBe(
+		true,
+	);
 	await expect(page.locator('#event-progress')).toContainText(
 		'1 character remaining',
 	);

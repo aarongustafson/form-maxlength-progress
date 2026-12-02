@@ -898,6 +898,164 @@ describe('FormMaxlengthProgressElement', () => {
 	});
 
 	describe('overrun', () => {
+		it.each(['textarea', 'input'])(
+			'keeps over-limit %s values invalid and recovers at the limit',
+			async (tag) => {
+				const field = createField({ tag, maxlength: 2, value: 'abc' });
+				await createElement({
+					for: field.id,
+					overrun: 'true',
+					'overrun-label-one': 'Remove {remaining} character.',
+				});
+
+				expect(field.validity.customError).toBe(true);
+				expect(field.checkValidity()).toBe(false);
+				expect(field.validationMessage).toBe('Remove 1 character.');
+				expect(field.value).toBe('abc');
+
+				field.value = 'ab';
+				field.dispatchEvent(new Event('input'));
+				expect(field.validity.customError).toBe(false);
+				expect(field.checkValidity()).toBe(true);
+			},
+		);
+
+		it('updates validation for changed limits and localized labels', async () => {
+			const field = createField({ maxlength: 2, value: 'abcd' });
+			const element = await createElement({
+				for: field.id,
+				overrun: 'true',
+			});
+			element.overrunLabel = 'Remove {remaining} of {maxlength}.';
+			await settle();
+			expect(field.validationMessage).toBe('Remove 2 of 2.');
+
+			field.maxLength = 4;
+			await settle();
+			expect(field.validity.customError).toBe(false);
+
+			field.maxLength = 1;
+			await settle();
+			expect(field.validationMessage).toBe('Remove 3 of 1.');
+		});
+
+		it('preserves pre-existing and replacement application custom errors', async () => {
+			const field = createField({ maxlength: 2, value: 'abc' });
+			field.setCustomValidity('Application error');
+			const element = await createElement({
+				for: field.id,
+				overrun: 'true',
+			});
+			expect(field.validationMessage).toBe('Application error');
+
+			field.setCustomValidity('');
+			expect(field.validationMessage).toBe(
+				'1 character over the max length.',
+			);
+			field.setCustomValidity('Replacement error');
+			field.value = 'a';
+			field.dispatchEvent(new Event('change'));
+			expect(field.validationMessage).toBe('Replacement error');
+			element.remove();
+			expect(field.validationMessage).toBe('Replacement error');
+		});
+
+		it('restores an authored validity method descriptor and avoids repeated writes', async () => {
+			const field = createField({ maxlength: 2, value: 'abc' });
+			const method = vi.spyOn(field, 'setCustomValidity');
+			const descriptor = Object.getOwnPropertyDescriptor(
+				field,
+				'setCustomValidity',
+			);
+			const element = await createElement({
+				for: field.id,
+				overrun: 'true',
+			});
+			const calls = method.mock.calls.length;
+			field.dispatchEvent(new Event('input'));
+			field.dispatchEvent(new Event('change'));
+			expect(method).toHaveBeenCalledTimes(calls);
+
+			field.setCustomValidity('Application error');
+			element.remove();
+			expect(field.validationMessage).toBe('Application error');
+			expect(
+				Object.getOwnPropertyDescriptor(field, 'setCustomValidity'),
+			).toEqual(descriptor);
+		});
+
+		it.each(['disable', 'disconnect', 'reassociate'])(
+			'clears its own custom error on %s without truncating the value',
+			async (action) => {
+				const field = createField({ maxlength: 2, value: 'abc' });
+				const other = createField({ id: 'other', maxlength: 5 });
+				const element = await createElement({
+					for: field.id,
+					overrun: 'true',
+				});
+				expect(field.validity.customError).toBe(true);
+				if (action === 'disable') element.overrun = false;
+				if (action === 'disconnect') element.remove();
+				if (action === 'reassociate') element.htmlFor = other.id;
+				await settle();
+				expect(field.validity.customError).toBe(false);
+				expect(field.value).toBe('abc');
+				expect(field.maxLength).toBe(2);
+			},
+		);
+
+		it('synchronizes after form reset and respects cancellation', async () => {
+			const field = createField({ maxlength: 2, value: 'abc' });
+			const form = document.createElement('form');
+			document.body.append(form);
+			form.append(field);
+			await createElement({ for: field.id, overrun: 'true' });
+
+			form.addEventListener('reset', (event) => event.preventDefault(), {
+				once: true,
+			});
+			form.dispatchEvent(new Event('reset', { cancelable: true }));
+			await new Promise((resolve) => setTimeout(resolve, 10));
+			expect(field.value).toBe('abc');
+			expect(field.validity.customError).toBe(true);
+
+			form.reset();
+			await new Promise((resolve) => setTimeout(resolve, 10));
+			expect(field.value).toBe('');
+			expect(field.validity.customError).toBe(false);
+		});
+
+		it('uses UTF-16 code units, including during composition', async () => {
+			const field = createField({ maxlength: 1 });
+			await createElement({ for: field.id, overrun: 'true' });
+			field.dispatchEvent(new Event('compositionstart'));
+			field.value = '\u{1F600}';
+			field.dispatchEvent(new Event('input'));
+			expect(field.validity.customError).toBe(true);
+			field.dispatchEvent(new Event('compositionend'));
+			field.value = 'a';
+			field.dispatchEvent(new Event('input'));
+			expect(field.checkValidity()).toBe(true);
+		});
+
+		it('refreshes an accepted reset even when a later reset is canceled', async () => {
+			const field = createField({ maxlength: 2, value: 'abc' });
+			const form = document.createElement('form');
+			document.body.append(form);
+			form.append(field);
+			await createElement({ for: field.id, overrun: 'true' });
+
+			form.reset();
+			form.addEventListener('reset', (event) => event.preventDefault(), {
+				once: true,
+			});
+			form.dispatchEvent(new Event('reset', { cancelable: true }));
+			await new Promise((resolve) => setTimeout(resolve, 10));
+
+			expect(field.value).toBe('');
+			expect(field.validity.customError).toBe(false);
+		});
+
 		it.each([
 			[null, false],
 			['', false],
