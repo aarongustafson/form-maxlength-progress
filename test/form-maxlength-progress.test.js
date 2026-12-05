@@ -700,6 +700,26 @@ describe('FormMaxlengthProgressElement', () => {
 			);
 		});
 
+		it('cancels pending resets and releases their events when disconnected', async () => {
+			const field = createField({ maxlength: 20, value: '1234567890' });
+			const form = document.createElement('form');
+			document.body.append(form);
+			form.append(field);
+			const element = await createElement({ for: field.id });
+			const update = vi.spyOn(element, '_update');
+
+			form.reset();
+			expect(element._resetEvents).toHaveLength(1);
+			element.remove();
+			expect(element._resetEvents).toEqual([]);
+			expect(element._resetTimer).toBeNull();
+			await new Promise((resolve) => setTimeout(resolve, 10));
+			expect(update).not.toHaveBeenCalled();
+			expect(field.hasAttribute('aria-describedby')).toBe(false);
+			expect(field.value).toBe('');
+			expect(field.maxLength).toBe(20);
+		});
+
 		it('handles autofill-style replacement and change events without duplicates', async () => {
 			const field = createField({ maxlength: 20, tag: 'input' });
 			const element = await createElement({ for: field.id });
