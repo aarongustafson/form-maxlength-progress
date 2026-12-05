@@ -1,26 +1,46 @@
 import { test, expect } from '@playwright/test';
 
+async function overrunFixture(page, tag) {
+	await page.route('**/overrun-fixture.html', (route) =>
+		route.fulfill({
+			contentType: 'text/html',
+			body: `<!doctype html>
+		<form id="entry">
+			<label for="message">Message</label>
+			<${tag} id="message" name="message" maxlength="2"></${tag}>
+			<form-maxlength-progress for="message" overrun="true"
+				overrun-label="Remove {remaining} characters."
+				overrun-label-one="Remove {remaining} character."></form-maxlength-progress>
+			<button>Send</button>
+			<button type="reset">Reset</button>
+		</form>
+	`,
+		}),
+	);
+	await page.goto('/test/browser/overrun-fixture.html');
+	await page.addScriptTag({ type: 'module', url: '/define.js' });
+	await expect(page.locator('form-maxlength-progress')).toHaveAttribute(
+		'data-ready',
+		'',
+	);
+}
+
+test('native overrun fixtures work without loading the demo', async ({
+	page,
+}) => {
+	await page.route('**/demo/**', (route) => route.abort('blockedbyclient'));
+	await overrunFixture(page, 'input');
+	const field = page.getByRole('textbox', { name: 'Message' });
+	await field.fill('abc');
+	await expect(field).toHaveValue('abc');
+	expect(await field.evaluate((node) => node.checkValidity())).toBe(false);
+});
+
 for (const tag of ['input', 'textarea']) {
 	test(`${tag}: overrun blocks native submission and recovers without moving focus while typing`, async ({
 		page,
 	}) => {
-		await page.goto('/demo/index.html');
-		await page.setContent(`
-			<form id="entry">
-				<label for="message">Message</label>
-				<${tag} id="message" name="message" maxlength="2"></${tag}>
-				<form-maxlength-progress for="message" overrun="true"
-					overrun-label="Remove {remaining} characters."
-					overrun-label-one="Remove {remaining} character."></form-maxlength-progress>
-				<button>Send</button>
-				<button type="reset">Reset</button>
-			</form>
-		`);
-		await page.addScriptTag({ type: 'module', url: '/index.js' });
-		await expect(page.locator('form-maxlength-progress')).toHaveAttribute(
-			'data-ready',
-			'',
-		);
+		await overrunFixture(page, tag);
 		await page.evaluate(() => {
 			window.submissions = 0;
 			document
