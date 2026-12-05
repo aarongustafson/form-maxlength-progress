@@ -34,3 +34,12 @@ it('allows browser diagnostics to finish before the CI job timeout', () => {
 	expect(Number(suiteMs[1])).toBeGreaterThan(0);
 	expect(Number(suiteMs[1])).toBeLessThan(Number(jobMinutes[1]) * 60 * 1000);
 });
+
+it('runs CI for pull requests targeting stack branches', () => {
+	const workflow = readFileSync('.github/workflows/ci.yml', 'utf8');
+	const event = workflow.match(
+		/^    pull_request:[^\n]*\n(?: {8}[^\n]*\n)*/m,
+	);
+	expect(event, 'Pull request CI is required.').not.toBeNull();
+	expect(event[0]).not.toMatch(/\bbranches(?:-ignore)?:/);
+});
