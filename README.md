@@ -85,6 +85,11 @@ Typing, paste, and browser input/change events update the count. During
 but notifications wait until composition ends. Setting `field.value` alone
 doesn’t fire an input event; dispatch `input` when application code changes it.
 
+Native form resets update the count after the browser resets the field. A
+canceled reset leaves its value alone. An accepted reset ends the older
+composition, even if a later reset is canceled, but deferred reset work
+doesn’t end a new composition started afterward.
+
 ## Authored counters and progress elements
 
 Use `counter` and `progress` to reference a counter element, a native
