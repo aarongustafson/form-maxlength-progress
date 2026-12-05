@@ -658,6 +658,48 @@ describe('FormMaxlengthProgressElement', () => {
 			expect(element.ariaNotify).toHaveBeenCalledTimes(1);
 		});
 
+		it('preserves a newer composition when deferred reset work runs', async () => {
+			const field = createField({ maxlength: 20 });
+			const form = document.createElement('form');
+			document.body.append(form);
+			form.append(field);
+			const element = await createElement({ for: field.id });
+			element.ariaNotify = vi.fn();
+
+			field.dispatchEvent(new CompositionEvent('compositionstart'));
+			form.reset();
+			field.dispatchEvent(new CompositionEvent('compositionstart'));
+			await new Promise((resolve) => setTimeout(resolve, 10));
+			field.value = '1234567890';
+			field.dispatchEvent(new Event('change'));
+			expect(element.ariaNotify).not.toHaveBeenCalled();
+			field.dispatchEvent(new CompositionEvent('compositionend'));
+			expect(element.ariaNotify).toHaveBeenCalledTimes(1);
+		});
+
+		it('ends an older composition after an accepted reset followed by a canceled reset', async () => {
+			const field = createField({ maxlength: 20 });
+			const form = document.createElement('form');
+			document.body.append(form);
+			form.append(field);
+			const element = await createElement({ for: field.id });
+			element.ariaNotify = vi.fn();
+
+			field.dispatchEvent(new CompositionEvent('compositionstart'));
+			form.reset();
+			form.addEventListener('reset', (event) => event.preventDefault(), {
+				once: true,
+			});
+			form.reset();
+			await new Promise((resolve) => setTimeout(resolve, 10));
+			field.value = '1234567890';
+			field.dispatchEvent(new Event('change'));
+			expect(element.ariaNotify).toHaveBeenCalledWith(
+				'10 characters remaining',
+				{ priority: 'normal' },
+			);
+		});
+
 		it('handles autofill-style replacement and change events without duplicates', async () => {
 			const field = createField({ maxlength: 20, tag: 'input' });
 			const element = await createElement({ for: field.id });
