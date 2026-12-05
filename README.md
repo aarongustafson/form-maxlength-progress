@@ -435,6 +435,7 @@ engines and system packages on each run. Keep its version in
 `.github/workflows/ci.yml` aligned with the locked Playwright packages;
 `test/browser-ci.test.js` checks that match and the suite/job timeout ordering.
 CI uses one worker with a 10-minute suite limit inside a 20-minute job.
+Pull requests targeting stack branches receive the same CI checks.
 Failed tests retain traces in `test-results/`, uploaded as
 `browser-failure-evidence` for seven days. Inspect a downloaded trace with
 `npx playwright show-trace path/to/trace.zip`. Traces can include page and
