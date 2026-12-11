@@ -87,6 +87,11 @@ doesn’t fire an input event; dispatch `input` when application code changes it
 If you only need to synchronize the counter and validation without a milestone
 notification, call `refresh()` instead.
 
+Native form resets update the count after the browser resets the field. A
+canceled reset leaves its value alone. An accepted reset ends the older
+composition, even if a later reset is canceled, but deferred reset work
+doesn’t end a new composition started afterward.
+
 ## Authored counters and progress elements
 
 Use `counter` and `progress` to reference a counter element, a native
