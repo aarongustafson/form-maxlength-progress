@@ -487,6 +487,145 @@ describe('FormMaxlengthProgressElement', () => {
 		});
 	});
 
+	describe('localized messages and live language', () => {
+		it('prefers message attributes for milestones and falls back to legacy labels', async () => {
+			const field = createField({ maxlength: 2 });
+			const element = await createElement({
+				for: field.id,
+				overrun: 'true',
+				'limit-reached-label': 'Legacy reached',
+				'limit-reached-message': 'Canonical reached',
+				'limit-exceeded-label': 'Legacy exceeded',
+			});
+			const messages = [];
+			element.addEventListener(
+				'form-maxlength-progress:notification',
+				(event) => messages.push(event.detail.message),
+			);
+			element.limitExceededMessage = 'Canonical exceeded';
+			await settle();
+			expect(element.limitReachedMessage).toBe('Canonical reached');
+			expect(element.limitReachedLabel).toBe('Legacy reached');
+			for (const value of ['ab', 'abc']) {
+				field.value = value;
+				field.dispatchEvent(new Event('input'));
+			}
+			expect(messages).toEqual([
+				'Canonical reached',
+				'Canonical exceeded',
+			]);
+			element.limitReachedMessage = null;
+			element.limitExceededMessage = '';
+			expect(element.hasAttribute('limit-exceeded-message')).toBe(false);
+			expect(element.limitReachedMessage).toBe('Legacy reached');
+			expect(element.limitExceededMessage).toBe('Legacy exceeded');
+			field.value = '';
+			field.dispatchEvent(new Event('input'));
+			field.value = 'abc';
+			field.dispatchEvent(new Event('input'));
+			expect(messages.at(-1)).toBe('Legacy exceeded');
+		});
+
+		it('replays message properties assigned before definition', async () => {
+			const field = createField({ maxlength: 2 });
+			const element = document.createElement('maxlength-message-upgrade');
+			element.setAttribute('for', field.id);
+			element.limitReachedMessage = 'Assigned before definition';
+			element.limitExceededMessage = 'Exceeded before definition';
+			document.body.append(element);
+			customElements.define(
+				'maxlength-message-upgrade',
+				class extends FormMaxlengthProgressElement {},
+			);
+			await settle();
+			expect(element.getAttribute('limit-reached-message')).toBe(
+				'Assigned before definition',
+			);
+			expect(element.getAttribute('limit-exceeded-message')).toBe(
+				'Exceeded before definition',
+			);
+			expect(Object.hasOwn(element, 'limitReachedMessage')).toBe(false);
+		});
+
+		it('updates inherited and host plural selection silently and preserves explicit empty language boundaries', async () => {
+			const field = createField({ maxlength: 5, value: 'aa' });
+			const wrapper = document.createElement('div');
+			document.body.append(wrapper);
+			const element = await createElement({
+				for: field.id,
+				label: '{remaining} other',
+				'label-few': '{remaining} few',
+			});
+			wrapper.append(element);
+			await settle();
+			const counter = element.firstElementChild;
+			const notifications = vi.fn();
+			element.addEventListener(
+				'form-maxlength-progress:notification',
+				notifications,
+			);
+			wrapper.lang = 'pl';
+			await settle();
+			expect(counter.textContent).toBe('3 few');
+			element.lang = 'en';
+			await settle();
+			expect(counter.textContent).toBe('3 other');
+			element.removeAttribute('lang');
+			await settle();
+			expect(counter.textContent).toBe('3 few');
+			wrapper.removeAttribute('lang');
+			document.documentElement.lang = 'pl';
+			await settle();
+			expect(counter.textContent).toBe('3 few');
+			wrapper.lang = '';
+			await settle();
+			const category = new Intl.PluralRules().select(3);
+			expect(counter.textContent).toBe(
+				`3 ${category === 'few' ? 'few' : 'other'}`,
+			);
+			expect(notifications).not.toHaveBeenCalled();
+		});
+
+		it('caches plural rules and reports malformed language without breaking validation or recovery', async () => {
+			const field = createField({ maxlength: 2, value: 'abc' });
+			const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+			const PluralRules = Intl.PluralRules;
+			const rules = vi
+				.spyOn(Intl, 'PluralRules')
+				.mockImplementation(function (locale) {
+					return new PluralRules(locale);
+				});
+			const element = await createElement({
+				for: field.id,
+				overrun: 'true',
+				lang: 'en',
+				'overrun-label': '{remaining} other',
+				'overrun-label-few': '{remaining} few',
+			});
+			const calls = rules.mock.calls.length;
+			element.refresh();
+			field.dispatchEvent(new Event('input'));
+			expect(rules).toHaveBeenCalledTimes(calls);
+			element.lang = 'not_a_language';
+			expect(() => element.refresh()).not.toThrow();
+			expect(field.validity.customError).toBe(true);
+			expect(warn).toHaveBeenCalledWith(
+				expect.stringContaining('not_a_language'),
+			);
+			const warnings = warn.mock.calls.length;
+			element.refresh();
+			expect(warn).toHaveBeenCalledTimes(warnings);
+			field.value = 'abcde';
+			element.lang = 'pl';
+			element.refresh();
+			expect(element.firstElementChild.textContent).toBe('3 few');
+			expect(field.validationMessage).toBe('3 few');
+			field.value = 'a';
+			element.refresh();
+			expect(field.validity.customError).toBe(false);
+		});
+	});
+
 	describe('sparse announcements', () => {
 		it('does not create fallback regions when ariaNotify is available', async () => {
 			const field = createField({ maxlength: 20 });

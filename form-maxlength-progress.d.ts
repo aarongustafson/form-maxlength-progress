@@ -96,6 +96,12 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 	get limitExceededLabel(): string;
 	set limitExceededLabel(value: string | null | undefined);
 
+	/** Effective milestone message: nonempty message attribute, legacy label, then English default. */
+	get limitReachedMessage(): string;
+	set limitReachedMessage(value: string | null | undefined);
+	get limitExceededMessage(): string;
+	set limitExceededMessage(value: string | null | undefined);
+
 	render(): void;
 }
 
