@@ -177,9 +177,43 @@
 							"name": "limitExceededLabel",
 							"type": { "text": "string" },
 							"attribute": "limit-exceeded-label"
+						},
+						{
+							"kind": "field",
+							"name": "limitReachedMessage",
+							"type": { "text": "string" },
+							"attribute": "limit-reached-message",
+							"description": "Effective reached message: nonempty canonical attribute, legacy limit-reached-label, then English default. Setting null, undefined or empty removes only the canonical attribute."
+						},
+						{
+							"kind": "field",
+							"name": "limitExceededMessage",
+							"type": { "text": "string" },
+							"attribute": "limit-exceeded-message",
+							"description": "Effective exceeded message: nonempty canonical attribute, legacy limit-exceeded-label, then English default. Setting null, undefined or empty removes only the canonical attribute."
 						}
 					],
 					"attributes": [
+						{
+							"name": "limit-reached-message",
+							"fieldName": "limitReachedMessage",
+							"type": { "text": "string" },
+							"description": "Text announced at the reached milestone. A nonempty value overrides limit-reached-label; missing or empty falls back to the legacy label and its English default.",
+							"default": "Character limit reached"
+						},
+						{
+							"name": "limit-exceeded-message",
+							"fieldName": "limitExceededMessage",
+							"type": { "text": "string" },
+							"description": "Text announced at the exceeded milestone. A nonempty value overrides limit-exceeded-label; missing or empty falls back to the legacy label and its English default.",
+							"default": "Character limit exceeded"
+						},
+						{
+							"name": "lang",
+							"fieldName": "lang",
+							"type": { "text": "string" },
+							"description": "Native language attribute; nearest host/ancestor lang controls plural selection and updates live without milestone notifications. Empty language uses runtime-default rules, not a more distant ancestor. Malformed tags warn once per effective-language change and use runtime-default rules; lang does not translate templates or localize numeric placeholders."
+						},
 						{
 							"name": "for",
 							"description": "ID reference for an eligible textarea or text-like input.",

@@ -8,6 +8,11 @@ const resolved: boolean = progress.refresh();
 const field: HTMLInputElement | HTMLTextAreaElement | null = progress.field;
 const maximum: number | null = progress.maximum;
 const remaining: number | null = progress.remaining;
+progress.limitReachedMessage = 'Limit reached';
+progress.limitExceededMessage = 'Limit exceeded';
+const reached: string = progress.limitReachedMessage;
+progress.limitReachedMessage = null;
+progress.limitExceededMessage = undefined;
 progress.addEventListener('form-maxlength-progress:notification', (event) => {
 	const notification: FormMaxlengthProgressNotificationEvent = event;
 	const amount: number = notification.detail.remaining;
@@ -21,4 +26,4 @@ progress.field = document.createElement('input');
 // @ts-expect-error A maximum is configured on the native field.
 progress.maximum = 10;
 
-console.log(resolved, field, maximum, remaining);
+console.log(resolved, field, maximum, remaining, reached);

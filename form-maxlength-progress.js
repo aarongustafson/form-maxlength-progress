@@ -34,6 +34,8 @@ let generatedId = 0;
  * @attr {string} overrun-label - Accessible label and custom validation message template for overrun counts.
  * @attr {string} limit-reached-label - Alert announced when the limit is reached.
  * @attr {string} limit-exceeded-label - Alert announced when the limit is exceeded.
+ * @attr {string} limit-reached-message - Preferred message for the reached milestone; overrides limit-reached-label when nonempty.
+ * @attr {string} limit-exceeded-message - Preferred message for the exceeded milestone; overrides limit-exceeded-label when nonempty.
  * @fires form-maxlength-progress:notification - Fired when the component announces a near-limit, reached, or exceeded message.
  * @slot - Authored counter, progress, and surrounding content.
  */
@@ -50,6 +52,9 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 			...PLURAL_CATEGORIES.map((category) => `overrun-label-${category}`),
 			'limit-reached-label',
 			'limit-exceeded-label',
+			'limit-reached-message',
+			'limit-exceeded-message',
+			'lang',
 			'label',
 			...PLURAL_CATEGORIES.map((category) => `label-${category}`),
 		];
@@ -82,6 +87,8 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		this._limitAlertAnnounced = false;
 		this._exceededAlertAnnounced = false;
 		this._isComposing = false;
+		this._pluralLanguage = undefined;
+		this._pluralRules = null;
 		this._handleInput = this._handleInput.bind(this);
 		this._handleChange = this._handleChange.bind(this);
 		this._handleReset = this._handleReset.bind(this);
@@ -112,12 +119,14 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 			),
 			'limitReachedLabel',
 			'limitExceededLabel',
+			'limitReachedMessage',
+			'limitExceededMessage',
 		]) {
 			this._upgradeProperty(property);
 		}
 		this._mutationObserver.observe(document.documentElement, {
 			attributes: true,
-			attributeFilter: ['id', 'maxlength', 'type'],
+			attributeFilter: ['id', 'maxlength', 'type', 'lang'],
 			childList: true,
 			subtree: true,
 		});
@@ -334,6 +343,27 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		this._reflectStringAttribute('limit-exceeded-label', value);
 	}
 
+	get limitReachedMessage() {
+		return (
+			this.getAttribute('limit-reached-message') || this.limitReachedLabel
+		);
+	}
+
+	set limitReachedMessage(value) {
+		this._reflectStringAttribute('limit-reached-message', value);
+	}
+
+	get limitExceededMessage() {
+		return (
+			this.getAttribute('limit-exceeded-message') ||
+			this.limitExceededLabel
+		);
+	}
+
+	set limitExceededMessage(value) {
+		this._reflectStringAttribute('limit-exceeded-message', value);
+	}
+
 	_upgradeProperty(property) {
 		if (Object.prototype.hasOwnProperty.call(this, property)) {
 			const value = this[property];
@@ -367,7 +397,10 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 	_handleMutations(records) {
 		const hasRelevantMutation = records.some((record) => {
 			if (record.type === 'attributes') {
-				return true;
+				return (
+					record.attributeName !== 'lang' ||
+					record.target.contains(this)
+				);
 			}
 
 			return [...record.addedNodes, ...record.removedNodes].some(
@@ -782,7 +815,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		if (remaining < 0) {
 			if (!this._exceededAlertAnnounced) {
 				this._showAlert(
-					this.limitExceededLabel,
+					this.limitExceededMessage,
 					'limit-exceeded',
 					remaining,
 				);
@@ -794,7 +827,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		if (remaining === 0) {
 			if (!this._limitAlertAnnounced) {
 				this._showAlert(
-					this.limitReachedLabel,
+					this.limitReachedMessage,
 					'limit-reached',
 					remaining,
 				);
@@ -1059,16 +1092,31 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		return { stops, overrun };
 	}
 
-	_formatLabel(remaining) {
+	_getPluralRules() {
 		const language =
-			this.lang ||
-			this.closest('[lang]')?.getAttribute('lang') ||
-			document.documentElement.lang ||
-			undefined;
+			this.closest('[lang]')?.getAttribute('lang') || undefined;
+		if (!this._pluralRules || this._pluralLanguage !== language) {
+			try {
+				this._pluralRules = new Intl.PluralRules(language);
+			} catch (error) {
+				if (!(error instanceof RangeError)) {
+					throw error;
+				}
+				this._warn(
+					`Invalid language tag "${language}"; using the runtime default plural rules.`,
+				);
+				this._pluralRules = new Intl.PluralRules();
+			}
+			this._pluralLanguage = language;
+		}
+		return this._pluralRules;
+	}
+
+	_formatLabel(remaining) {
 		const isOverrun = this.overrun && remaining < 0;
 		const amount = isOverrun ? Math.abs(remaining) : remaining;
 		const prefix = isOverrun ? 'overrun-label' : 'label';
-		const category = new Intl.PluralRules(language).select(amount);
+		const category = this._getPluralRules().select(amount);
 		const categoryTemplate = this.getAttribute(`${prefix}-${category}`);
 		let template = categoryTemplate || this.getAttribute(prefix);
 

@@ -158,8 +158,21 @@ component supports plural-category attributes for count labels (for example,
 ></form-maxlength-progress>
 ```
 
-Plural selection uses `Intl.PluralRules` and the language the component
-inherits. The optional category attributes are:
+Plural selection uses `Intl.PluralRules` and the nearest `lang` attribute on
+the component or an ancestor. Changing that language updates the count and
+any owned validation message without moving focus or sending a milestone
+notification. Removing a local language restores inheritance. An explicit
+empty `lang` means unknown language and uses the runtime’s default plural
+rules instead of a more distant ancestor.
+
+Malformed language tags log a console warning and use the runtime’s default
+plural rules, so an invalid tag doesn’t interrupt count updates or native
+validation. The component caches the rules and warns once per effective
+language change. Unsupported but well-formed tags follow `Intl` locale
+negotiation. Language selection doesn’t translate English defaults or format
+numeric placeholders; supply your own translated templates.
+
+The optional category attributes are:
 
 - `label-zero`
 - `label-one`
@@ -173,6 +186,19 @@ applies to `overrun-label`. Without a custom `description`,
 the empty-field default uses “1 character allowed” when `maxlength` is exactly
 1 and “X characters allowed” otherwise. The count defaults are “1 character
 remaining” and “X characters remaining.”
+
+Use `limit-reached-message` and `limit-exceeded-message` for the milestone
+text. Their properties are `limitReachedMessage` and `limitExceededMessage`.
+A nonempty message attribute takes precedence over its corresponding legacy
+`*-label` attribute, then the English default. The message getters return that
+effective text. Setting a message property to `null`, `undefined`, or `""`
+removes only its message attribute and restores the fallback.
+
+The existing `limit-reached-label`/`limitReachedLabel` and
+`limit-exceeded-label`/`limitExceededLabel` APIs still work and retain their
+existing getter behavior. Updating either spelling changes future
+notifications; it doesn’t announce immediately or replay a milestone.
+Properties assigned before the component is defined are preserved.
 
 ## Proximity states
 
@@ -314,6 +340,8 @@ the component observes the reflected attribute and resets itself accordingly.
 | `overrun-label-{category}` | `overrunLabelZero`, `overrunLabelOne`, etc. | category fallback                             | Overrun plural-category templates                 |
 | `limit-reached-label`      | `limitReachedLabel`                         | `Character limit reached`                     | Notification text when the limit is reached       |
 | `limit-exceeded-label`     | `limitExceededLabel`                        | `Character limit exceeded`                    | Notification text when overrun crosses the limit  |
+| `limit-reached-message`    | `limitReachedMessage`                       | legacy label, then `Character limit reached`  | Preferred reached milestone text                  |
+| `limit-exceeded-message`   | `limitExceededMessage`                      | legacy label, then `Character limit exceeded` | Preferred exceeded milestone text                 |
 
 The `overrun` property is boolean. Setting it writes `"true"` or `"false"` to
 the attribute.
@@ -443,7 +471,7 @@ The component includes these accessibility considerations:
   supported; jumps to or beyond the limit don’t send the near-limit warning.
 - Initialization and configuration changes don’t produce notifications.
 
-Use `limit-reached-label` and `limit-exceeded-label` to localize the
+Use `limit-reached-message` and `limit-exceeded-message` to localize the
 high-priority notification text. The remaining-count `label` supplies the
 localized near-limit notification.
 
