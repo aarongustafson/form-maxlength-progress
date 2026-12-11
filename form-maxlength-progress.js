@@ -71,6 +71,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		this._validityState = null;
 		this._resetTimer = null;
 		this._maximum = null;
+		this._remaining = null;
 		this._refreshScheduled = false;
 		this._descriptionElement = null;
 		this._statusRegion = null;
@@ -170,6 +171,26 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 
 	get proximity() {
 		return this.getAttribute('proximity') || '';
+	}
+
+	get field() {
+		return this._field;
+	}
+
+	get maximum() {
+		return this._maximum;
+	}
+
+	get remaining() {
+		return this._remaining;
+	}
+
+	refresh() {
+		if (!this.isConnected) {
+			return false;
+		}
+		this._refresh();
+		return this._field !== null;
 	}
 
 	get overrun() {
@@ -676,6 +697,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 
 		const maximum = this._maximum;
 		const remaining = maximum - this._field.value.length;
+		this._remaining = remaining;
 		const isEmpty = this._field.value.length === 0;
 		const label = isEmpty
 			? this._formatDescription()
@@ -1188,6 +1210,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 
 		this._field = null;
 		this._maximum = null;
+		this._remaining = null;
 		this._isComposing = false;
 		this._nearWarningAnnounced = false;
 		this._limitAlertAnnounced = false;

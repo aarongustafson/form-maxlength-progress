@@ -53,6 +53,7 @@
 		"test": "vitest",
 		"test:ui": "vitest --ui",
 		"test:run": "vitest run",
+		"test:types": "tsc --noEmit --strict --module nodenext --target es2022 test/types.ts",
 		"test:coverage": "vitest run --coverage",
 		"test:browser": "playwright test --workers=1",
 		"demo:check": "node scripts/check-demo-shared.js",
@@ -79,6 +80,7 @@
 		"marked": "18.1.0",
 		"microlighter": "2.2.0",
 		"prettier": "^3.9.9",
+		"typescript": "^7.0.2",
 		"vitest": "^5.0.5"
 	},
 	"publishConfig": {

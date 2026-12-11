@@ -84,6 +84,8 @@ Typing, paste, and browser input/change events update the count. During
 [IME composition](https://en.wikipedia.org/wiki/Input_method), counts update
 but notifications wait until composition ends. Setting `field.value` alone
 doesn’t fire an input event; dispatch `input` when application code changes it.
+If you only need to synchronize the counter and validation without a milestone
+notification, call `refresh()` instead.
 
 ## Authored counters and progress elements
 
@@ -301,6 +303,40 @@ the component observes the reflected attribute and resets itself accordingly.
 
 The `overrun` property is boolean. Setting it writes `"true"` or `"false"` to
 the attribute.
+
+## Count state and refresh
+
+The read-only `field` property returns the resolved native field, while
+`maximum` and `remaining` report the counts used for the most recent update.
+`remaining` is signed and counts UTF-16 code units; it can be negative.
+All three properties are `null` before enhancement, when references cannot
+be resolved, and after disconnection.
+
+Counts update with native `input` and `change` events, after accepted form
+resets, and when configuration is synchronized. Assigning `field.value`
+doesn’t update these snapshots by itself. Configuration changes are normally
+coalesced; `refresh()` applies them synchronously.
+
+```javascript
+const progress = document.querySelector('form-maxlength-progress');
+const field = document.getElementById(progress.htmlFor);
+field.value = 'Updated by application code';
+if (progress.refresh()) {
+  console.log(progress.maximum, progress.remaining);
+}
+```
+
+`refresh()` resolves the current field and authored hooks, then updates the
+count, description, proximity, progress output, and owned validity state.
+It returns `true` when enhancement succeeds, or `false` when disconnected or
+unresolved. Invalid references follow the existing console-warning and cleanup
+behavior. It doesn’t focus the field, dispatch native input events, or send
+milestone notifications. Repeated calls are safe. `render()` is not a
+recomputation command.
+
+Use the native field’s `input` and `change` events to observe edits; no
+additional per-keystroke custom event is needed. The existing notification
+event below remains specific to announcement milestones.
 
 ## Events
 
