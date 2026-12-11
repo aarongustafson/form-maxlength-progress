@@ -12,6 +12,12 @@
 					"name": "FormMaxlengthProgressElement",
 					"members": [
 						{
+							"kind": "method",
+							"name": "render",
+							"description": "Rebuilds internal shadow markup; not a count recomputation command. Use refresh() to synchronize native field state.",
+							"return": { "type": { "text": "void" } }
+						},
+						{
 							"kind": "field",
 							"name": "field",
 							"readonly": true,
@@ -292,7 +298,7 @@
 					"events": [
 						{
 							"name": "form-maxlength-progress:notification",
-							"description": "Fired when the component announces a near-limit, reached, or exceeded message.",
+							"description": "Dispatched on the host when it announces a near-limit, reached, or exceeded message, after count, proximity and validity updates. Bubbles and is composed; not cancelable. Suppressed during composition until commit, initialization, configuration updates and silent refresh; equivalent milestone notifications are deduplicated.",
 							"type": {
 								"text": "CustomEvent<{ state: 'near-limit' | 'limit-reached' | 'limit-exceeded', message: string, priority: 'normal' | 'high', remaining: number, maximum: number, field: HTMLInputElement | HTMLTextAreaElement }>"
 							}
@@ -313,6 +319,61 @@
 				{
 					"kind": "js",
 					"name": "FormMaxlengthProgressElement",
+					"declaration": {
+						"name": "FormMaxlengthProgressElement",
+						"module": "form-maxlength-progress.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
+			"path": "index.js",
+			"description": "Class-only package entry; does not register a custom element.",
+			"declarations": [],
+			"exports": [
+				{
+					"kind": "js",
+					"name": "FormMaxlengthProgressElement",
+					"declaration": {
+						"name": "FormMaxlengthProgressElement",
+						"module": "form-maxlength-progress.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
+			"path": "define.js",
+			"description": "Automatically registers the default tag and exports a guarded definition helper.",
+			"declarations": [
+				{
+					"kind": "function",
+					"name": "defineFormMaxlengthProgress",
+					"description": "Returns false without a browser registry. Defines an unregistered tag and returns true; an already registered tag is left alone. Native registration errors propagate, including attempting to register the same constructor under another name.",
+					"parameters": [
+						{
+							"name": "tagName",
+							"type": { "text": "string" },
+							"default": "'form-maxlength-progress'",
+							"optional": true
+						}
+					],
+					"return": { "type": { "text": "boolean" } }
+				}
+			],
+			"exports": [
+				{
+					"kind": "js",
+					"name": "defineFormMaxlengthProgress",
+					"declaration": {
+						"name": "defineFormMaxlengthProgress",
+						"module": "define.js"
+					}
+				},
+				{
+					"kind": "custom-element-definition",
+					"name": "form-maxlength-progress",
 					"declaration": {
 						"name": "FormMaxlengthProgressElement",
 						"module": "form-maxlength-progress.js"

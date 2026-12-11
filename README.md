@@ -28,13 +28,15 @@ upgrade, you can optionally allow values beyond that limit.
 npm install @aarongustafson/form-maxlength-progress
 ```
 
-Import the package to define `<form-maxlength-progress>` automatically:
+Import the registration entry to define `<form-maxlength-progress>` automatically:
 
 ```javascript
-import '@aarongustafson/form-maxlength-progress';
+import '@aarongustafson/form-maxlength-progress/define.js';
 ```
 
-To register the class under another valid custom-element name:
+The package root and class module export the class without registering it.
+To register it under another valid custom-element name, use a class-only
+import instead of the automatic registration entry:
 
 ```javascript
 import { FormMaxlengthProgressElement } from '@aarongustafson/form-maxlength-progress/form-maxlength-progress.js';
@@ -49,6 +51,13 @@ import { defineFormMaxlengthProgress } from '@aarongustafson/form-maxlength-prog
 
 defineFormMaxlengthProgress();
 ```
+
+Importing `define.js` already registers the default name. Calling its helper
+again returns `true` without redefining an existing tag. It returns `false`
+without a browser custom-element registry; native registration errors still
+propagate. A constructor can only be registered once per registry, so don’t
+import `define.js` before registering the same class under another name.
+All browser entries still require an environment with `HTMLElement`.
 
 ## Basic use
 
@@ -360,6 +369,10 @@ The event’s `detail` is
 `{ state, message, priority, remaining, maximum, field }`. `state` is
 `near-limit`, `limit-reached`, or `limit-exceeded`. `priority` is `normal` or
 `high`, and `field` is the associated field.
+It fires on the host after count, proximity, and validity updates and isn’t
+cancelable. Initialization, configuration updates, and `refresh()` don’t emit
+it. Repeated equivalent milestones are deduplicated; native `input` and
+`change` events remain the way to observe field edits.
 
 ## Styling
 
