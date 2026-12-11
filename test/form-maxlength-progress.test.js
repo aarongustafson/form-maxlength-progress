@@ -62,6 +62,108 @@ describe('FormMaxlengthProgressElement', () => {
 		expect(getComputedStyle(element).display).toBe('none');
 	});
 
+	describe('count state and refresh', () => {
+		it('silently synchronizes script changes while keeping state aligned with rendered output', async () => {
+			const field = createField({ maxlength: 2, value: 'a' });
+			const element = await createElement({
+				for: field.id,
+				overrun: 'true',
+			});
+			const notifications = vi.fn();
+			element.addEventListener(
+				'form-maxlength-progress:notification',
+				notifications,
+			);
+			element.ariaNotify = vi.fn();
+			expect(element.field).toBe(field);
+			expect(element.maximum).toBe(2);
+			expect(element.remaining).toBe(1);
+
+			field.value = 'abcd';
+			expect(element.remaining).toBe(1);
+			expect(element.refresh()).toBe(true);
+			expect(element.remaining).toBe(-2);
+			expect(element.proximity).toBe('overrun');
+			expect(field.validity.customError).toBe(true);
+			expect(
+				element.querySelector(
+					'[data-form-maxlength-progress-generated-counter]',
+				).textContent,
+			).toBe('2 characters over the max length.');
+			expect(notifications).not.toHaveBeenCalled();
+			expect(element.ariaNotify).not.toHaveBeenCalled();
+			expect(element.refresh()).toBe(true);
+
+			field.value = 'a';
+			field.dispatchEvent(new Event('input'));
+			expect(element.remaining).toBe(1);
+			expect(field.validity.customError).toBe(false);
+		});
+
+		it('clears unresolved and disconnected state, and resolves changed references synchronously', async () => {
+			const element = document.createElement('form-maxlength-progress');
+			const field = createField({ maxlength: 0 });
+			element.htmlFor = field.id;
+			expect(element.refresh()).toBe(false);
+			expect([element.field, element.maximum, element.remaining]).toEqual(
+				[null, null, null],
+			);
+			document.body.append(element);
+			expect(element.refresh()).toBe(true);
+			expect([element.field, element.maximum, element.remaining]).toEqual(
+				[field, 0, 0],
+			);
+
+			const replacement = createField({
+				id: 'replacement',
+				maxlength: 5,
+				value: 'abc',
+			});
+			element.htmlFor = replacement.id;
+			expect(element.refresh()).toBe(true);
+			expect([element.field, element.maximum, element.remaining]).toEqual(
+				[replacement, 5, 2],
+			);
+			expect(field.hasAttribute('aria-describedby')).toBe(false);
+			element.removeAttribute('for');
+			expect(element.refresh()).toBe(false);
+			expect([element.field, element.maximum, element.remaining]).toEqual(
+				[null, null, null],
+			);
+
+			element.htmlFor = replacement.id;
+			expect(element.refresh()).toBe(true);
+			element.remove();
+			expect(element.refresh()).toBe(false);
+			expect([element.field, element.maximum, element.remaining]).toEqual(
+				[null, null, null],
+			);
+			await settle();
+			expect(element.field).toBeNull();
+		});
+
+		it('updates count state after native reset without emitting a notification', async () => {
+			const field = createField({ maxlength: 2, value: 'abc' });
+			const form = document.createElement('form');
+			document.body.append(form);
+			form.append(field);
+			const element = await createElement({
+				for: field.id,
+				overrun: 'true',
+			});
+			const notifications = vi.fn();
+			element.addEventListener(
+				'form-maxlength-progress:notification',
+				notifications,
+			);
+			expect(element.remaining).toBe(-1);
+			form.reset();
+			await new Promise((resolve) => setTimeout(resolve, 10));
+			expect([element.maximum, element.remaining]).toEqual([2, 2]);
+			expect(notifications).not.toHaveBeenCalled();
+		});
+	});
+
 	it.each([
 		['textarea', ''],
 		['input', 'text'],

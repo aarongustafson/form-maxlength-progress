@@ -47,6 +47,16 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 	/** Current component-managed proximity token. */
 	get proximity(): string;
 
+	/** Resolved native field, or null before enhancement and after cleanup. */
+	get field(): HTMLInputElement | HTMLTextAreaElement | null;
+	/** Maximum used for the last synchronized output, or null when unresolved. */
+	get maximum(): number | null;
+	/** Signed UTF-16 remaining count at the last update, or null when unresolved. */
+	get remaining(): number | null;
+
+	/** Synchronizes references, configuration and counts without announcing; false when disconnected or unresolved. */
+	refresh(): boolean;
+
 	get description(): string;
 	set description(value: string | null | undefined);
 

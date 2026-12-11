@@ -13,6 +13,38 @@
 					"members": [
 						{
 							"kind": "field",
+							"name": "field",
+							"readonly": true,
+							"type": {
+								"text": "HTMLInputElement | HTMLTextAreaElement | null"
+							},
+							"description": "Resolved native field; null before enhancement, after failed resolution, and after disconnection."
+						},
+						{
+							"kind": "field",
+							"name": "maximum",
+							"readonly": true,
+							"type": { "text": "number | null" },
+							"description": "Maximum used for the last synchronized output, or null when unresolved."
+						},
+						{
+							"kind": "field",
+							"name": "remaining",
+							"readonly": true,
+							"type": { "text": "number | null" },
+							"description": "Signed UTF-16 remaining count at the last update; negative above the maximum, null when unresolved."
+						},
+						{
+							"kind": "method",
+							"name": "refresh",
+							"description": "Synchronously resolves references and configuration and updates counts, hooks, descriptions and validity without milestone notifications. A disconnected call does not enhance the field. Invalid references use the existing warning and cleanup path.",
+							"return": {
+								"type": { "text": "boolean" },
+								"description": "True when enhancement succeeded; false when disconnected or unresolved."
+							}
+						},
+						{
+							"kind": "field",
 							"name": "htmlFor",
 							"type": { "text": "string" },
 							"attribute": "for"
