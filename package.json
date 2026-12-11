@@ -32,6 +32,7 @@
 			"import": "./form-maxlength-progress.js"
 		},
 		"./define.js": {
+			"types": "./define.d.ts",
 			"import": "./define.js"
 		},
 		"./custom-elements.json": "./custom-elements.json"
@@ -40,6 +41,7 @@
 		"form-maxlength-progress.js",
 		"form-maxlength-progress.d.ts",
 		"define.js",
+		"define.d.ts",
 		"index.js",
 		"custom-elements.json",
 		"README.md",
@@ -53,7 +55,7 @@
 		"test": "vitest",
 		"test:ui": "vitest --ui",
 		"test:run": "vitest run",
-		"test:types": "tsc --noEmit --strict --module nodenext --target es2022 test/types.ts",
+		"test:types": "tsc --noEmit --strict --module nodenext --target es2022 test/types.ts && tsc --noEmit --strict --module nodenext --target es2022 test/registration-types.ts",
 		"test:coverage": "vitest run --coverage",
 		"test:browser": "playwright test --workers=1",
 		"demo:check": "node scripts/check-demo-shared.js",

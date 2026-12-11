@@ -12,6 +12,7 @@ export default [
 			'test-results/**',
 			'playwright-report/**',
 			'test/types.ts',
+			'test/registration-types.ts',
 		],
 	},
 ];
