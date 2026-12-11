@@ -70,6 +70,8 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		this._validationMessage = '';
 		this._validityState = null;
 		this._resetTimer = null;
+		this._resetEvents = [];
+		this._compositionVersion = 0;
 		this._maximum = null;
 		this._refreshScheduled = false;
 		this._descriptionElement = null;
@@ -650,10 +652,22 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 		}
 
 		clearTimeout(this._resetTimer);
+		this._resetEvents.push({
+			event,
+			compositionVersion: this._compositionVersion,
+		});
 		// Native values are reset after the reset event, including its microtasks.
 		this._resetTimer = setTimeout(() => {
 			this._resetTimer = null;
-			if (!event.defaultPrevented) {
+			const resets = this._resetEvents;
+			this._resetEvents = [];
+			if (
+				resets.some(
+					({ event, compositionVersion }) =>
+						!event.defaultPrevented &&
+						compositionVersion === this._compositionVersion,
+				)
+			) {
 				this._isComposing = false;
 			}
 			this._update();
@@ -661,6 +675,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 	}
 
 	_handleCompositionStart() {
+		this._compositionVersion += 1;
 		this._isComposing = true;
 	}
 
@@ -1156,6 +1171,7 @@ export class FormMaxlengthProgressElement extends HTMLElement {
 	_teardownField() {
 		clearTimeout(this._resetTimer);
 		this._resetTimer = null;
+		this._resetEvents = [];
 		this._field?.removeEventListener('input', this._handleInput);
 		this._field?.removeEventListener('change', this._handleChange);
 		this._field?.removeEventListener(
