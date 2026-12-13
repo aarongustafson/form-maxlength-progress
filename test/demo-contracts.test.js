@@ -1,6 +1,7 @@
-import { readFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const read = (file) => readFile(resolve(process.cwd(), file), 'utf8');
@@ -38,10 +39,29 @@ describe('demo and publishing contracts', () => {
 		);
 		expect(pkg.scripts.postversion).toBe('git push --follow-tags');
 		const before = await read('demo/esm.html');
-		execFileSync(process.execPath, ['scripts/update-demo-versions.js'], {
-			cwd: process.cwd(),
-		});
-		expect(await read('demo/esm.html')).toBe(before);
+		const fixture = await mkdtemp(join(tmpdir(), 'maxlength-version-'));
+		try {
+			await Promise.all(
+				['scripts', 'demo'].map((name) => mkdir(join(fixture, name))),
+			);
+			await Promise.all(
+				[
+					'package.json',
+					'scripts/update-demo-versions.js',
+					'demo/esm.html',
+				].map((file) => copyFile(file, join(fixture, file))),
+			);
+			execFileSync(
+				process.execPath,
+				['scripts/update-demo-versions.js'],
+				{ cwd: fixture },
+			);
+			expect(await readFile(join(fixture, 'demo/esm.html'), 'utf8')).toBe(
+				before,
+			);
+		} finally {
+			await rm(fixture, { recursive: true, force: true });
+		}
 		const imports = [
 			...before.matchAll(
 				/https:\/\/esm\.sh\/@aarongustafson\/form-maxlength-progress@([\d.]+)\//g,
