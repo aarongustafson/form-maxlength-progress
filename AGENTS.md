@@ -1,6 +1,13 @@
 # Agent instructions
 
 Read [the demo editing guide](demo/README.md) before changing demos or their tests.
+The three demo pages, `demo/styles.css`, and `demo/example-behaviors.js` are
+generated. Edit [the example sources](examples/README.md), run
+`npm run examples:build`, and commit source and output together. Do not patch
+generated pages or `examples/catalog.json` directly.
+The example compiler and Pages builder are canonical starter copies. Make shared
+tooling fixes upstream rather than patching consumer behavior. Keep the public
+site allowlist separate from the npm package's catalog and behavior modules.
 
 - Shared demo assets and tests come from
   [web-component-starter](https://github.com/aarongustafson/web-component-starter).

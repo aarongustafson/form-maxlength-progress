@@ -1,0 +1,25 @@
+{
+	"id": "authored-counter-progress",
+	"title": "Authored counter and progress",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example code 3",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html",
+		"styles": ["styles.css"]
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html"
+		},
+		{
+			"file": "styles.css",
+			"language": "css"
+		}
+	]
+}

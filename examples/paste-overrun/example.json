@@ -1,0 +1,19 @@
+{
+	"id": "paste-overrun",
+	"title": "Paste a longer message",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example code 2",
+		"live": "Live example"
+	},
+	"live": { "html": "example.html" },
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L2-L10"]
+		}
+	]
+}

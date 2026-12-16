@@ -1,0 +1,279 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-maxlength-progress",
+	"component": {
+		"package": "@aarongustafson/form-maxlength-progress",
+		"tagName": "form-maxlength-progress",
+		"registrationExport": "./define.js",
+		"version": "1.3.0"
+	},
+	"styles": "/* Component-specific presentation shared by the example fragments. */\nform-maxlength-progress:not(:defined) {\n\tdisplay: none;\n}\n\nform-maxlength-progress {\n\tmargin-block-start: 0.5rem;\n}\n\n[data-form-maxlength-progress-generated-counter] {\n\tfont-variant-numeric: tabular-nums;\n}\n\nform-maxlength-progress:is([proximity='close'], [proximity='warning']) {\n\tcolor: light-dark(#8a4b00, #fbbf24);\n}\n\nform-maxlength-progress:is(\n\t[proximity='target'],\n\t[proximity='overrun'],\n\t[proximity='exceeded']\n) {\n\tcolor: light-dark(#b91c1c, #fda4af);\n\tfont-weight: bold;\n}\n\n:is(textarea, input)[aria-invalid='true'] {\n\tborder-width: 3px;\n}\n\n.maxlength-field:has(\n\t\tform-maxlength-progress:is(\n\t\t\t[proximity='target'],\n\t\t\t[proximity='overrun'],\n\t\t\t[proximity='exceeded']\n\t\t)\n\t)\n\t:is(input, textarea) {\n\tborder-width: 3px;\n}\n\n.maxlength-field {\n\tdisplay: grid;\n\tinline-size: 100%;\n\tmax-inline-size: 30rem;\n}\n\n.maxlength-field :is(input, textarea) {\n\tinline-size: 100%;\n\tmax-inline-size: 100%;\n}\n\n.maxlength-field :where(form-maxlength-progress:defined) {\n\tdisplay: block;\n\ttext-align: end;\n}\n\n.sample-text {\n\tdisplay: block;\n\tmargin-block: 0.5rem 1rem;\n\tuser-select: all;\n}\n\n.event-output {\n\tbackground-color: Canvas;\n\tbackground-image: linear-gradient(Field, Field);\n\tcolor: FieldText;\n\tborder: 1px solid FieldText;\n\tmargin-block-start: 1rem;\n\tmin-block-size: 7lh;\n\twhite-space: pre-wrap;\n}\n\n@media (forced-colors: active) {\n\tform-maxlength-progress:is(\n\t\t[proximity='close'],\n\t\t[proximity='warning'],\n\t\t[proximity='target'],\n\t\t[proximity='overrun'],\n\t\t[proximity='exceeded']\n\t) {\n\t\tcolor: CanvasText;\n\t\tfont-weight: bold;\n\t}\n\n\tform-maxlength-progress:is(\n\t\t[proximity='target'],\n\t\t[proximity='overrun'],\n\t\t[proximity='exceeded']\n\t) {\n\t\ttext-decoration: underline;\n\t}\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-maxlength-progress.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "default-counter",
+			"title": "Default counter",
+			"description": "<p>\n\tAssociate the component with the field’s ID using <code>for</code>. An empty\n\tfield shows “120 characters allowed”; typing changes the visible text to a\n\tremaining count. The field’s accessible description still says “120\n\tcharacters allowed.” Count updates aren’t announced on every keystroke.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Example code 1", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<label for=\"message\">Message</label>\n<textarea id=\"message\" maxlength=\"120\" rows=\"5\"></textarea>\n<form-maxlength-progress for=\"message\"></form-maxlength-progress>",
+					"marked": "&lt;label for=&quot;message&quot;&gt;Message&lt;/label&gt;\n&lt;textarea id=&quot;message&quot; maxlength=&quot;120&quot; rows=&quot;5&quot;&gt;&lt;/textarea&gt;\n<mark>&lt;form-maxlength-progress for=&quot;message&quot;&gt;&lt;/form-maxlength-progress&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"maxlength-field\">\n\t<label for=\"message\">Message</label>\n\t<textarea id=\"message\" maxlength=\"120\" rows=\"5\"></textarea>\n\t<form-maxlength-progress for=\"message\"></form-maxlength-progress>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "paste-overrun",
+			"title": "Paste a longer message",
+			"description": "<p>\n\tCopy the sample and paste it into the field to jump past the limit in one\n\tinput. Delete text to bring the count back within the limit. A jump beyond\n\tthe maximum sends the exceeded notification, not a near-limit warning.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Example code 2", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<label for=\"paste-check\">Paste check</label>\n<code class=\"sample-text\"\n  >This sample jumps beyond the forty character limit.</code\n>\n<textarea id=\"paste-check\" maxlength=\"40\" rows=\"3\"></textarea>\n<form-maxlength-progress\n  for=\"paste-check\"\n  overrun=\"true\"\n></form-maxlength-progress>",
+					"marked": "&lt;label for=&quot;paste-check&quot;&gt;Paste check&lt;/label&gt;\n&lt;code class=&quot;sample-text&quot;\n  &gt;This sample jumps beyond the forty character limit.&lt;/code\n&gt;\n&lt;textarea id=&quot;paste-check&quot; maxlength=&quot;40&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;\n<mark>&lt;form-maxlength-progress\n  for=&quot;paste-check&quot;\n  overrun=&quot;true&quot;\n&gt;&lt;/form-maxlength-progress&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"maxlength-field\">\n\t<label for=\"paste-check\">Paste check</label>\n\t<code class=\"sample-text\"\n\t\t>This sample jumps beyond the forty character limit.</code\n\t>\n\t<textarea id=\"paste-check\" maxlength=\"40\" rows=\"3\"></textarea>\n\t<form-maxlength-progress\n\t\tfor=\"paste-check\"\n\t\toverrun=\"true\"\n\t></form-maxlength-progress>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "address-autofill",
+			"title": "Keep a native limit for saved addresses",
+			"description": "<p>\n\tThis field keeps native enforcement. If your browser has a saved street\n\taddress, use its autofill menu to fill the field and check the remaining\n\tcount. Available autofill controls depend on the browser and saved data.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Saved address example code",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<form method=\"dialog\" autocomplete=\"on\">\n    <label for=\"address-check\">Street address autofill check</label>\n    <input\n      id=\"address-check\"\n      name=\"street-address\"\n      autocomplete=\"street-address\"\n      maxlength=\"40\"\n    />\n    <form-maxlength-progress for=\"address-check\"></form-maxlength-progress>\n</form>",
+					"marked": "&lt;form method=&quot;dialog&quot; autocomplete=&quot;on&quot;&gt;\n    &lt;label for=&quot;address-check&quot;&gt;Street address autofill check&lt;/label&gt;\n    &lt;input\n      id=&quot;address-check&quot;\n      name=&quot;street-address&quot;\n      autocomplete=&quot;street-address&quot;\n      maxlength=&quot;40&quot;\n    /&gt;\n    <mark>&lt;form-maxlength-progress for=&quot;address-check&quot;&gt;&lt;/form-maxlength-progress&gt;</mark>\n&lt;/form&gt;"
+				}
+			],
+			"html": "<form method=\"dialog\" autocomplete=\"on\">\n\t<div class=\"maxlength-field\">\n\t\t<label for=\"address-check\">Street address autofill check</label>\n\t\t<input\n\t\t\tid=\"address-check\"\n\t\t\tname=\"street-address\"\n\t\t\tautocomplete=\"street-address\"\n\t\t\tmaxlength=\"40\"\n\t\t/>\n\t\t<form-maxlength-progress for=\"address-check\"></form-maxlength-progress>\n\t</div>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "authored-counter-progress",
+			"title": "Authored counter and progress",
+			"description": "<p>\n\tUse <code>counter</code> and <code>progress</code> to reference elements\n\tinside the component. The number shows characters remaining; the native\n\tprogress bar shows how much of the limit you’ve used. Here,\n\t<code>proximity-values</code>\n\tchanges the warning threshold to 60%. The bar uses\n\t<code>accent-color: currentColor</code> to follow the counter’s state color,\n\twith the browser’s palette in forced colors. See the\n\t<a href=\"../README.md#proximity-states\">proximity reference</a> for stop\n\trules.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Example code 3", "live": "Live example" },
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<label for=\"summary\">Summary</label>\n<input id=\"summary\" maxlength=\"80\" />\n<form-maxlength-progress\n  class=\"custom-progress\"\n  for=\"summary\"\n  counter=\"summary-count\"\n  progress=\"summary-meter\"\n  proximity-values=\"safe 0%, warning 60%, target 100%\"\n>\n  <span><strong id=\"summary-count\"></strong> left</span>\n  <progress id=\"summary-meter\"></progress>\n</form-maxlength-progress>",
+					"marked": "&lt;label for=&quot;summary&quot;&gt;Summary&lt;/label&gt;\n&lt;input id=&quot;summary&quot; maxlength=&quot;80&quot; /&gt;\n<mark>&lt;form-maxlength-progress\n  class=&quot;custom-progress&quot;\n  for=&quot;summary&quot;\n  counter=&quot;summary-count&quot;\n  progress=&quot;summary-meter&quot;\n  proximity-values=&quot;safe 0%, warning 60%, target 100%&quot;\n&gt;</mark>\n  &lt;span&gt;&lt;strong id=&quot;summary-count&quot;&gt;&lt;/strong&gt; left&lt;/span&gt;\n  &lt;progress id=&quot;summary-meter&quot;&gt;&lt;/progress&gt;\n<mark>&lt;/form-maxlength-progress&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": ".custom-progress {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.75rem;\n  max-inline-size: 26rem;\n}\n\n.custom-progress progress {\n  flex: 1 1 8rem;\n  max-inline-size: 100%;\n  color: inherit;\n  accent-color: currentColor;\n}\n\n@media (forced-colors: active) {\n  .custom-progress progress {\n    accent-color: auto;\n  }\n}",
+					"marked": "<mark>.custom-progress {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.75rem;\n  max-inline-size: 26rem;\n}\n\n.custom-progress progress {\n  flex: 1 1 8rem;\n  max-inline-size: 100%;\n  color: inherit;\n  accent-color: currentColor;\n}\n\n@media (forced-colors: active) {\n  .custom-progress progress {\n    accent-color: auto;\n  }\n}</mark>"
+				}
+			],
+			"html": "<label for=\"summary\">Summary</label>\n<input id=\"summary\" maxlength=\"80\" />\n<form-maxlength-progress\n\tclass=\"custom-progress\"\n\tfor=\"summary\"\n\tcounter=\"summary-count\"\n\tprogress=\"summary-meter\"\n\tproximity-values=\"safe 0%, warning 60%, target 100%\"\n>\n\t<span><strong id=\"summary-count\"></strong> left</span>\n\t<progress id=\"summary-meter\"></progress>\n</form-maxlength-progress>\n",
+			"styles": ".custom-progress {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\talign-items: center;\n\tgap: 0.75rem;\n\tmax-inline-size: 26rem;\n}\n\n.custom-progress progress {\n\tflex: 1 1 8rem;\n\tmax-inline-size: 100%;\n\tcolor: inherit;\n\taccent-color: currentColor;\n}\n\n@media (forced-colors: active) {\n\t.custom-progress progress {\n\t\taccent-color: auto;\n\t}\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "notification-events",
+			"title": "Event handling",
+			"description": "<p>\n\tListen for <code>form-maxlength-progress:notification</code> to respond to\n\tmilestone notifications. Type 10 characters to see the near-limit message\n\tbelow, then reach or exceed 20 to see the high-priority messages. The output\n\tshows the latest event; it isn’t a second live announcement.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Notification event example code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "example.html",
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "  <label for=\"event-message\">Notification event</label>\n  <textarea id=\"event-message\" maxlength=\"20\" rows=\"3\"></textarea>\n  <form-maxlength-progress\n    id=\"event-progress\"\n    for=\"event-message\"\n    overrun=\"true\"\n  ></form-maxlength-progress>\n<pre id=\"event-output\" class=\"event-output\">\nWaiting for a notification milestone…</pre>",
+					"marked": "  &lt;label for=&quot;event-message&quot;&gt;Notification event&lt;/label&gt;\n  &lt;textarea id=&quot;event-message&quot; maxlength=&quot;20&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;\n  <mark>&lt;form-maxlength-progress\n    id=&quot;event-progress&quot;\n    for=&quot;event-message&quot;\n    overrun=&quot;true&quot;\n  &gt;&lt;/form-maxlength-progress&gt;</mark>\n&lt;pre id=&quot;event-output&quot; class=&quot;event-output&quot;&gt;\nWaiting for a notification milestone…&lt;/pre&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const progress = root.querySelector('#event-progress');\n  const output = root.querySelector('#event-output');\n  if (!progress || !output) {\n    throw new Error(\n      'The notification example requires its progress and output elements.',\n    );\n  }\n\n  function showNotification(event) {\n    const { state, message, priority, remaining, maximum, field } =\n      event.detail;\n    output.textContent = JSON.stringify(\n      {\n        state,\n        message,\n        priority,\n        remaining,\n        maximum,\n        field: `#${field.id}`,\n      },\n      null,\n      2,\n    );\n  }\n\n  progress.addEventListener(\n    'form-maxlength-progress:notification',\n    showNotification,\n  );\n  return () =>\n    progress.removeEventListener(\n      'form-maxlength-progress:notification',\n      showNotification,\n    );\n}",
+					"marked": "export function mount(root) {\n  const progress = root.querySelector('#event-progress');\n  const output = root.querySelector('#event-output');\n  if (!progress || !output) {\n    throw new Error(\n      'The notification example requires its progress and output elements.',\n    );\n  }\n\n<mark>  function showNotification(event) {</mark>\n<mark>    const { state, message, priority, remaining, maximum, field } =</mark>\n<mark>      event.detail;</mark>\n<mark>    output.textContent = JSON.stringify(</mark>\n<mark>      {</mark>\n<mark>        state,</mark>\n<mark>        message,</mark>\n<mark>        priority,</mark>\n<mark>        remaining,</mark>\n<mark>        maximum,</mark>\n<mark>        field: `#${field.id}`,</mark>\n<mark>      },</mark>\n<mark>      null,</mark>\n<mark>      2,</mark>\n<mark>    );</mark>\n<mark>  }</mark>\n\n<mark>  progress.addEventListener(</mark>\n<mark>    'form-maxlength-progress:notification',</mark>\n<mark>    showNotification,</mark>\n<mark>  );</mark>\n<mark>  return () =&gt;</mark>\n<mark>    progress.removeEventListener(</mark>\n<mark>      'form-maxlength-progress:notification',</mark>\n<mark>      showNotification,</mark>\n<mark>    );</mark>\n}"
+				}
+			],
+			"html": "<div class=\"maxlength-field\">\n\t<label for=\"event-message\">Notification event</label>\n\t<textarea id=\"event-message\" maxlength=\"20\" rows=\"3\"></textarea>\n\t<form-maxlength-progress\n\t\tid=\"event-progress\"\n\t\tfor=\"event-message\"\n\t\toverrun=\"true\"\n\t></form-maxlength-progress>\n</div>\n<pre id=\"event-output\" class=\"event-output\">\nWaiting for a notification milestone…</pre>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst progress = root.querySelector('#event-progress');\n\tconst output = root.querySelector('#event-output');\n\tif (!progress || !output) {\n\t\tthrow new Error(\n\t\t\t'The notification example requires its progress and output elements.',\n\t\t);\n\t}\n\n\tfunction showNotification(event) {\n\t\tconst { state, message, priority, remaining, maximum, field } =\n\t\t\tevent.detail;\n\t\toutput.textContent = JSON.stringify(\n\t\t\t{\n\t\t\t\tstate,\n\t\t\t\tmessage,\n\t\t\t\tpriority,\n\t\t\t\tremaining,\n\t\t\t\tmaximum,\n\t\t\t\tfield: `#${field.id}`,\n\t\t\t},\n\t\t\tnull,\n\t\t\t2,\n\t\t);\n\t}\n\n\tprogress.addEventListener(\n\t\t'form-maxlength-progress:notification',\n\t\tshowNotification,\n\t);\n\treturn () =>\n\t\tprogress.removeEventListener(\n\t\t\t'form-maxlength-progress:notification',\n\t\t\tshowNotification,\n\t\t);\n}\n",
+			"behaviorPath": "../examples/notification-events/behavior.js"
+		},
+		{
+			"id": "profile-styling",
+			"title": "Custom CSS: a profile introduction",
+			"description": "<p>\n\tA blue panel, rounded field, and pill-shaped counter change the presentation\n\twithout replacing the native textarea. The counter keeps its resting\n\tdescription and warning colors. These are demo styles, not new component\n\tproperties. System colors take over in forced-colors mode.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Example code 6", "live": "Live example" },
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<div class=\"maxlength-field editorial-field\">\n  <label for=\"profile-intro\">Profile introduction</label>\n  <textarea id=\"profile-intro\" maxlength=\"160\" rows=\"4\"></textarea>\n  <form-maxlength-progress\n    for=\"profile-intro\"\n    description=\"Introduce yourself in {maxlength} characters\"\n  ></form-maxlength-progress>\n</div>",
+					"marked": "&lt;div class=&quot;maxlength-field editorial-field&quot;&gt;\n  &lt;label for=&quot;profile-intro&quot;&gt;Profile introduction&lt;/label&gt;\n  &lt;textarea id=&quot;profile-intro&quot; maxlength=&quot;160&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;\n  <mark>&lt;form-maxlength-progress\n    for=&quot;profile-intro&quot;\n    description=&quot;Introduce yourself in {maxlength} characters&quot;\n  &gt;&lt;/form-maxlength-progress&gt;</mark>\n&lt;/div&gt;"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": ".editorial-field {\n  padding: 1.5rem;\n  border: 2px solid light-dark(#173f63, #b9d9f5);\n  border-radius: 1.5rem;\n  background: light-dark(#eef4ff, #142838);\n  color: light-dark(#173f63, #e0efff);\n}\n\n.editorial-field label {\n  margin-block-start: 0;\n  font-size: 1.25rem;\n}\n\n.editorial-field textarea {\n  padding: 0.75rem;\n  border-radius: 0.75rem;\n}\n\n.editorial-field :where(form-maxlength-progress) {\n  justify-self: end;\n  max-inline-size: 100%;\n  padding: 0.25rem 0.75rem;\n  border: 1px solid currentColor;\n  border-radius: 999px;\n  background: Canvas;\n  color: CanvasText;\n}\n\n@media (forced-colors: active) {\n  .editorial-field {\n    background: Canvas;\n    color: CanvasText;\n    border-color: CanvasText;\n  }\n}",
+					"marked": "<mark>.editorial-field {\n  padding: 1.5rem;\n  border: 2px solid light-dark(#173f63, #b9d9f5);\n  border-radius: 1.5rem;\n  background: light-dark(#eef4ff, #142838);\n  color: light-dark(#173f63, #e0efff);\n}\n\n.editorial-field label {\n  margin-block-start: 0;\n  font-size: 1.25rem;\n}\n\n.editorial-field textarea {\n  padding: 0.75rem;\n  border-radius: 0.75rem;\n}\n\n.editorial-field :where(form-maxlength-progress) {\n  justify-self: end;\n  max-inline-size: 100%;\n  padding: 0.25rem 0.75rem;\n  border: 1px solid currentColor;\n  border-radius: 999px;\n  background: Canvas;\n  color: CanvasText;\n}\n\n@media (forced-colors: active) {\n  .editorial-field {\n    background: Canvas;\n    color: CanvasText;\n    border-color: CanvasText;\n  }\n}</mark>"
+				}
+			],
+			"html": "<div class=\"maxlength-field editorial-field\">\n\t<label for=\"profile-intro\">Profile introduction</label>\n\t<textarea id=\"profile-intro\" maxlength=\"160\" rows=\"4\"></textarea>\n\t<form-maxlength-progress\n\t\tfor=\"profile-intro\"\n\t\tdescription=\"Introduce yourself in {maxlength} characters\"\n\t></form-maxlength-progress>\n</div>\n",
+			"styles": ".editorial-field {\n\tpadding: 1.5rem;\n\tborder: 2px solid light-dark(#173f63, #b9d9f5);\n\tborder-radius: 1.5rem;\n\tbackground: light-dark(#eef4ff, #142838);\n\tcolor: light-dark(#173f63, #e0efff);\n}\n\n.editorial-field label {\n\tmargin-block-start: 0;\n\tfont-size: 1.25rem;\n}\n\n.editorial-field textarea {\n\tpadding: 0.75rem;\n\tborder-radius: 0.75rem;\n}\n\n.editorial-field :where(form-maxlength-progress) {\n\tjustify-self: end;\n\tmax-inline-size: 100%;\n\tpadding: 0.25rem 0.75rem;\n\tborder: 1px solid currentColor;\n\tborder-radius: 999px;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n}\n\n@media (forced-colors: active) {\n\t.editorial-field {\n\t\tbackground: Canvas;\n\t\tcolor: CanvasText;\n\t\tborder-color: CanvasText;\n\t}\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "french-translation",
+			"title": "French translation and overrun",
+			"description": "<p>\n\tUse <code>description</code> to rewrite the empty-field text for your\n\tapplication’s vocabulary, and <code>label</code> for the remaining count.\n\tFor a translation, also supply plural forms, overrun labels, and milestone\n\ttext with <code>limit-reached-message</code> and\n\t<code>limit-exceeded-message</code>. This example inherits\n\t<code>lang=\"fr\"</code> to choose French plural forms.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Exemple de code en français",
+				"live": "Exemple interactif"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<label for=\"short-note\">Note courte</label>\n<textarea id=\"short-note\" maxlength=\"40\" rows=\"4\"></textarea>\n<form-maxlength-progress\n  for=\"short-note\"\n  overrun=\"true\"\n  description=\"{maxlength} caractères maximum\"\n  label=\"{remaining} caractères restants\"\n  label-one=\"{remaining} caractère restant\"\n  overrun-label=\"{remaining} caractères en trop\"\n  overrun-label-one=\"{remaining} caractère en trop\"\n  limit-reached-message=\"Limite de caractères atteinte\"\n  limit-exceeded-message=\"Limite de caractères dépassée\"\n></form-maxlength-progress>",
+					"marked": "&lt;label for=&quot;short-note&quot;&gt;Note courte&lt;/label&gt;\n&lt;textarea id=&quot;short-note&quot; maxlength=&quot;40&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;\n<mark>&lt;form-maxlength-progress\n  for=&quot;short-note&quot;\n  overrun=&quot;true&quot;\n  description=&quot;{maxlength} caractères maximum&quot;\n  label=&quot;{remaining} caractères restants&quot;\n  label-one=&quot;{remaining} caractère restant&quot;\n  overrun-label=&quot;{remaining} caractères en trop&quot;\n  overrun-label-one=&quot;{remaining} caractère en trop&quot;\n  limit-reached-message=&quot;Limite de caractères atteinte&quot;\n  limit-exceeded-message=&quot;Limite de caractères dépassée&quot;\n&gt;&lt;/form-maxlength-progress&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"maxlength-field\">\n\t<label for=\"short-note\">Note courte</label>\n\t<textarea id=\"short-note\" maxlength=\"40\" rows=\"4\"></textarea>\n\t<form-maxlength-progress\n\t\tfor=\"short-note\"\n\t\toverrun=\"true\"\n\t\tdescription=\"{maxlength} caractères maximum\"\n\t\tlabel=\"{remaining} caractères restants\"\n\t\tlabel-one=\"{remaining} caractère restant\"\n\t\toverrun-label=\"{remaining} caractères en trop\"\n\t\toverrun-label-one=\"{remaining} caractère en trop\"\n\t\tlimit-reached-message=\"Limite de caractères atteinte\"\n\t\tlimit-exceeded-message=\"Limite de caractères dépassée\"\n\t></form-maxlength-progress>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "arabic-translation",
+			"title": "Arabic translation and right-to-left layout",
+			"description": "<p>\n\tSet <code>lang=\"ar\"</code> for Arabic plural selection and\n\t<code>dir=\"rtl\"</code> for reading direction. Supply all six plural forms\n\tfor remaining and overrun counts. Like native <code>maxlength</code>, the\n\tcomponent counts UTF-16 code units, not user-perceived characters. See the\n\t<a href=\"../README.md#labels-and-localization\">label reference</a> for\n\ttemplates and fallback rules.\n</p>\n",
+			"lang": "ar",
+			"dir": "rtl",
+			"labels": { "code": "مثال شيفرة بالعربية", "live": "مثال تفاعلي" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<label for=\"arabic-note\">ملاحظة قصيرة</label>\n<textarea id=\"arabic-note\" maxlength=\"40\" rows=\"4\"></textarea>\n<form-maxlength-progress\n  for=\"arabic-note\"\n  overrun=\"true\"\n  description=\"اكتب نصًا لا يتجاوز {maxlength} حرفًا\"\n  label=\"{remaining} حرف متبقٍ\"\n  label-zero=\"لا أحرف متبقية\"\n  label-one=\"حرف واحد متبقٍ\"\n  label-two=\"حرفان متبقيان\"\n  label-few=\"{remaining} أحرف متبقية\"\n  label-many=\"{remaining} حرفًا متبقيًا\"\n  overrun-label=\"{remaining} حرف زائد\"\n  overrun-label-zero=\"لا أحرف زائدة\"\n  overrun-label-one=\"حرف واحد زائد\"\n  overrun-label-two=\"حرفان زائدان\"\n  overrun-label-few=\"{remaining} أحرف زائدة\"\n  overrun-label-many=\"{remaining} حرفًا زائدًا\"\n  limit-reached-message=\"تم بلوغ الحد الأقصى للأحرف\"\n  limit-exceeded-message=\"تم تجاوز الحد الأقصى للأحرف\"\n></form-maxlength-progress>",
+					"marked": "&lt;label for=&quot;arabic-note&quot;&gt;ملاحظة قصيرة&lt;/label&gt;\n&lt;textarea id=&quot;arabic-note&quot; maxlength=&quot;40&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;\n<mark>&lt;form-maxlength-progress\n  for=&quot;arabic-note&quot;\n  overrun=&quot;true&quot;\n  description=&quot;اكتب نصًا لا يتجاوز {maxlength} حرفًا&quot;\n  label=&quot;{remaining} حرف متبقٍ&quot;\n  label-zero=&quot;لا أحرف متبقية&quot;\n  label-one=&quot;حرف واحد متبقٍ&quot;\n  label-two=&quot;حرفان متبقيان&quot;\n  label-few=&quot;{remaining} أحرف متبقية&quot;\n  label-many=&quot;{remaining} حرفًا متبقيًا&quot;\n  overrun-label=&quot;{remaining} حرف زائد&quot;\n  overrun-label-zero=&quot;لا أحرف زائدة&quot;\n  overrun-label-one=&quot;حرف واحد زائد&quot;\n  overrun-label-two=&quot;حرفان زائدان&quot;\n  overrun-label-few=&quot;{remaining} أحرف زائدة&quot;\n  overrun-label-many=&quot;{remaining} حرفًا زائدًا&quot;\n  limit-reached-message=&quot;تم بلوغ الحد الأقصى للأحرف&quot;\n  limit-exceeded-message=&quot;تم تجاوز الحد الأقصى للأحرف&quot;\n&gt;&lt;/form-maxlength-progress&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"maxlength-field\">\n\t<label for=\"arabic-note\">ملاحظة قصيرة</label>\n\t<textarea id=\"arabic-note\" maxlength=\"40\" rows=\"4\"></textarea>\n\t<form-maxlength-progress\n\t\tfor=\"arabic-note\"\n\t\toverrun=\"true\"\n\t\tdescription=\"اكتب نصًا لا يتجاوز {maxlength} حرفًا\"\n\t\tlabel=\"{remaining} حرف متبقٍ\"\n\t\tlabel-zero=\"لا أحرف متبقية\"\n\t\tlabel-one=\"حرف واحد متبقٍ\"\n\t\tlabel-two=\"حرفان متبقيان\"\n\t\tlabel-few=\"{remaining} أحرف متبقية\"\n\t\tlabel-many=\"{remaining} حرفًا متبقيًا\"\n\t\toverrun-label=\"{remaining} حرف زائد\"\n\t\toverrun-label-zero=\"لا أحرف زائدة\"\n\t\toverrun-label-one=\"حرف واحد زائد\"\n\t\toverrun-label-two=\"حرفان زائدان\"\n\t\toverrun-label-few=\"{remaining} أحرف زائدة\"\n\t\toverrun-label-many=\"{remaining} حرفًا زائدًا\"\n\t\tlimit-reached-message=\"تم بلوغ الحد الأقصى للأحرف\"\n\t\tlimit-exceeded-message=\"تم تجاوز الحد الأقصى للأحرف\"\n\t></form-maxlength-progress>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "esm-manual-registration",
+			"title": "Class-only import and manual registration",
+			"description": "<p>\n\tThis page loads the component class from <code>esm.sh</code> and registers\n\tit manually. The labeled field works without JavaScript or if the CDN fails;\n\tnative maxlength still applies.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Class-only import and manual registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<label for=\"esm-message\">Message</label>\n<textarea id=\"esm-message\" maxlength=\"100\"></textarea>\n<form-maxlength-progress for=\"esm-message\"></form-maxlength-progress>",
+					"marked": "&lt;label for=&quot;esm-message&quot;&gt;Message&lt;/label&gt;\n&lt;textarea id=&quot;esm-message&quot; maxlength=&quot;100&quot;&gt;&lt;/textarea&gt;\n<mark>&lt;form-maxlength-progress for=&quot;esm-message&quot;&gt;&lt;/form-maxlength-progress&gt;</mark>"
+				},
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { FormMaxlengthProgressElement } from 'https://esm.sh/@aarongustafson/form-maxlength-progress@1.3.0/form-maxlength-progress.js?bundle&target=es2022';\n\n  if (!customElements.get('form-maxlength-progress')) {\n    customElements.define(\n      'form-maxlength-progress',\n      FormMaxlengthProgressElement,\n    );\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormMaxlengthProgressElement } from 'https://esm.sh/@aarongustafson/form-maxlength-progress@1.3.0/form-maxlength-progress.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-maxlength-progress')) {\n    customElements.define(\n      'form-maxlength-progress',\n      FormMaxlengthProgressElement,\n    );\n  }\n&lt;/script&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"maxlength-field\">\n\t<label for=\"esm-message\">Message</label>\n\t<textarea id=\"esm-message\" maxlength=\"100\"></textarea>\n\t<form-maxlength-progress for=\"esm-message\"></form-maxlength-progress>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unpkg-overrun",
+			"title": "Guarded definition helper and overrun",
+			"description": "<p>\n\tThis page loads the guarded definition helper from <code>unpkg</code>. The\n\tfield allows overrun and receives <code>aria-invalid=\"true\"</code> above its\n\tlimit. Remaining and over-limit text, contrasting state colors, and a\n\tthicker field boundary supplement native semantics. Without JavaScript or if\n\tthe CDN fails, the labeled field and native maxlength enforcement remain.\n\tThis page follows the latest published release. Versions through 1.1.4 only\n\tmark the exceeded state; the current source also blocks validated submission\n\tuntil the value is within the limit.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Guarded definition helper and overrun code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<label for=\"unpkg-message\">Message</label>\n<textarea id=\"unpkg-message\" maxlength=\"30\"></textarea>\n<form-maxlength-progress\n  for=\"unpkg-message\"\n  overrun=\"true\"\n></form-maxlength-progress>",
+					"marked": "&lt;label for=&quot;unpkg-message&quot;&gt;Message&lt;/label&gt;\n&lt;textarea id=&quot;unpkg-message&quot; maxlength=&quot;30&quot;&gt;&lt;/textarea&gt;\n<mark>&lt;form-maxlength-progress\n  for=&quot;unpkg-message&quot;\n  overrun=&quot;true&quot;\n&gt;&lt;/form-maxlength-progress&gt;</mark>"
+				},
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineFormMaxlengthProgress } from 'https://unpkg.com/@aarongustafson/form-maxlength-progress@latest/define.js?module';\n\n  defineFormMaxlengthProgress();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineFormMaxlengthProgress } from 'https://unpkg.com/@aarongustafson/form-maxlength-progress@latest/define.js?module';\n\n  defineFormMaxlengthProgress();\n&lt;/script&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"maxlength-field\">\n\t<label for=\"unpkg-message\">Message</label>\n\t<textarea id=\"unpkg-message\" maxlength=\"30\"></textarea>\n\t<form-maxlength-progress\n\t\tfor=\"unpkg-message\"\n\t\toverrun=\"true\"\n\t></form-maxlength-progress>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

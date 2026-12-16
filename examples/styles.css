@@ -1,0 +1,93 @@
+/* Component-specific presentation shared by the example fragments. */
+form-maxlength-progress:not(:defined) {
+	display: none;
+}
+
+form-maxlength-progress {
+	margin-block-start: 0.5rem;
+}
+
+[data-form-maxlength-progress-generated-counter] {
+	font-variant-numeric: tabular-nums;
+}
+
+form-maxlength-progress:is([proximity='close'], [proximity='warning']) {
+	color: light-dark(#8a4b00, #fbbf24);
+}
+
+form-maxlength-progress:is(
+	[proximity='target'],
+	[proximity='overrun'],
+	[proximity='exceeded']
+) {
+	color: light-dark(#b91c1c, #fda4af);
+	font-weight: bold;
+}
+
+:is(textarea, input)[aria-invalid='true'] {
+	border-width: 3px;
+}
+
+.maxlength-field:has(
+		form-maxlength-progress:is(
+			[proximity='target'],
+			[proximity='overrun'],
+			[proximity='exceeded']
+		)
+	)
+	:is(input, textarea) {
+	border-width: 3px;
+}
+
+.maxlength-field {
+	display: grid;
+	inline-size: 100%;
+	max-inline-size: 30rem;
+}
+
+.maxlength-field :is(input, textarea) {
+	inline-size: 100%;
+	max-inline-size: 100%;
+}
+
+.maxlength-field :where(form-maxlength-progress:defined) {
+	display: block;
+	text-align: end;
+}
+
+.sample-text {
+	display: block;
+	margin-block: 0.5rem 1rem;
+	user-select: all;
+}
+
+.event-output {
+	background-color: Canvas;
+	background-image: linear-gradient(Field, Field);
+	color: FieldText;
+	border: 1px solid FieldText;
+	margin-block-start: 1rem;
+	min-block-size: 7lh;
+	white-space: pre-wrap;
+}
+
+@media (forced-colors: active) {
+	form-maxlength-progress:is(
+		[proximity='close'],
+		[proximity='warning'],
+		[proximity='target'],
+		[proximity='overrun'],
+		[proximity='exceeded']
+	) {
+		color: CanvasText;
+		font-weight: bold;
+	}
+
+	form-maxlength-progress:is(
+		[proximity='target'],
+		[proximity='overrun'],
+		[proximity='exceeded']
+	) {
+		text-decoration: underline;
+	}
+}

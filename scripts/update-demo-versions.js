@@ -19,10 +19,28 @@ let esmContent = readFileSync(esmPath, 'utf-8');
 
 // Replace version in the esm.sh URL
 esmContent = esmContent.replace(
-	new RegExp(`${packageName}@[\\d.]+\\/`, 'g'),
+	new RegExp(
+		`${packageName}@\\d+\\.\\d+\\.\\d+(?:-[\\da-zA-Z.-]+)?(?:\\+[\\da-zA-Z.-]+)?\\/`,
+		'g',
+	),
 	`${packageName}@${version}/`,
 );
 
 writeFileSync(esmPath, esmContent, 'utf-8');
+
+const registrationPath = join(
+	rootDir,
+	'examples',
+	'esm-manual-registration',
+	'registration.html',
+);
+const registration = readFileSync(registrationPath, 'utf-8').replace(
+	new RegExp(
+		`${packageName}@\\d+\\.\\d+\\.\\d+(?:-[\\da-zA-Z.-]+)?(?:\\+[\\da-zA-Z.-]+)?\\/`,
+		'g',
+	),
+	`${packageName}@${version}/`,
+);
+writeFileSync(registrationPath, registration, 'utf-8');
 
 console.log(`✓ Updated demo/esm.html to version ${version}`);

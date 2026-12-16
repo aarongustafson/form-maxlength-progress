@@ -507,6 +507,13 @@ without those APIs.
 
 ## Development
 
+Edit demo content in [`examples/`](examples/README.md), then run
+`npm run examples:build`. The builder produces the three static demo pages,
+component-specific demo styles, the behavior entry point, and a versioned
+example catalog for Storybook. Commit those outputs with their source changes.
+`npm run examples:check` detects stale output and runs as part of lint.
+Shared demo shell assets still come from the starter; do not edit their copies.
+
 Browser CI uses the official Playwright image rather than downloading browser
 engines and system packages on each run. Keep its version in
 `.github/workflows/ci.yml` aligned with the locked Playwright packages;

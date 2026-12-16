@@ -1,0 +1,24 @@
+{
+	"id": "unpkg-overrun",
+	"title": "Guarded definition helper and overrun",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Guarded definition helper and overrun code 1",
+		"live": "Live example"
+	},
+	"live": { "html": "example.html" },
+	"storybook": false,
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L2-L7"]
+		},
+		{
+			"file": "registration.html",
+			"language": "html"
+		}
+	]
+}

@@ -1,0 +1,20 @@
+.custom-progress {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	max-inline-size: 26rem;
+}
+
+.custom-progress progress {
+	flex: 1 1 8rem;
+	max-inline-size: 100%;
+	color: inherit;
+	accent-color: currentColor;
+}
+
+@media (forced-colors: active) {
+	.custom-progress progress {
+		accent-color: auto;
+	}
+}

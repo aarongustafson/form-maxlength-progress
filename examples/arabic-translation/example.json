@@ -1,0 +1,19 @@
+{
+	"id": "arabic-translation",
+	"title": "Arabic translation and right-to-left layout",
+	"description": "description.html",
+	"lang": "ar",
+	"dir": "rtl",
+	"labels": {
+		"code": "مثال شيفرة بالعربية",
+		"live": "مثال تفاعلي"
+	},
+	"live": { "html": "example.html" },
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L2-L22"]
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"id": "french-translation",
+	"title": "French translation and overrun",
+	"description": "description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Exemple de code en français",
+		"live": "Exemple interactif"
+	},
+	"live": { "html": "example.html" },
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L2-L14"]
+		}
+	]
+}

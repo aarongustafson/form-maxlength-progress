@@ -204,7 +204,7 @@ test('milestones show event details, preserve focus, and block over-limit submis
 	);
 });
 
-test('displayed event handler writes visible details rather than requiring the console', async ({
+test('displayed event behavior module writes visible details rather than requiring the console', async ({
 	page,
 }) => {
 	await page.goto('/demo/index.html');
@@ -227,7 +227,10 @@ test('displayed event handler writes visible details rather than requiring the c
 			document.body.append(node);
 		}
 	});
-	await page.addScriptTag({ content: script, type: 'module' });
+	await page.addScriptTag({
+		content: script,
+		type: 'module',
+	});
 	await page.evaluate(() => {
 		document.querySelector('#event-progress').dispatchEvent(
 			new CustomEvent('form-maxlength-progress:notification', {

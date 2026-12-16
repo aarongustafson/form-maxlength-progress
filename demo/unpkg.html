@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>form-maxlength-progress via unpkg</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
@@ -12,12 +12,12 @@
 		<header>
 			<p class="eyebrow">Web component / unpkg</p>
 			<h1>&lt;form-maxlength-progress&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				<a
 					href="https://github.com/aarongustafson/form-maxlength-progress#readme"
 					>README and API documentation</a
 				>
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/form-maxlength-progress/blob/main/README.md"
@@ -66,10 +66,10 @@
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
+				hidden
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
-				hidden
 			></p>
 
 			<section class="demo-section" id="unpkg-overrun">
@@ -97,16 +97,21 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Guarded definition helper and overrun code 1"
 								tabindex="0"
-							><code>&lt;label for="unpkg-message"&gt;Message&lt;/label&gt;
-&lt;textarea id="unpkg-message" maxlength="30"&gt;&lt;/textarea&gt;
-<mark>&lt;form-maxlength-progress for="unpkg-message" overrun="true"&gt;
-&lt;/form-maxlength-progress&gt;</mark>
+								aria-label="Guarded definition helper and overrun code 1"
+								data-language="html"
+							><code>&lt;label for=&quot;unpkg-message&quot;&gt;Message&lt;/label&gt;
+&lt;textarea id=&quot;unpkg-message&quot; maxlength=&quot;30&quot;&gt;&lt;/textarea&gt;
+<mark>&lt;form-maxlength-progress
+  for=&quot;unpkg-message&quot;
+  overrun=&quot;true&quot;
+&gt;&lt;/form-maxlength-progress&gt;</mark>
 
-<mark>import { defineFormMaxlengthProgress } from
-  'https://unpkg.com/@aarongustafson/form-maxlength-progress@latest/define.js?module';
-defineFormMaxlengthProgress();</mark></code></pre>
+<mark>&lt;script type=&quot;module&quot;&gt;
+  import { defineFormMaxlengthProgress } from 'https://unpkg.com/@aarongustafson/form-maxlength-progress@latest/define.js?module';
+
+  defineFormMaxlengthProgress();
+&lt;/script&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
@@ -137,6 +142,7 @@ defineFormMaxlengthProgress();</mark></code></pre>
 
 			defineFormMaxlengthProgress();
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

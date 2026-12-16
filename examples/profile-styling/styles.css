@@ -1,0 +1,35 @@
+.editorial-field {
+	padding: 1.5rem;
+	border: 2px solid light-dark(#173f63, #b9d9f5);
+	border-radius: 1.5rem;
+	background: light-dark(#eef4ff, #142838);
+	color: light-dark(#173f63, #e0efff);
+}
+
+.editorial-field label {
+	margin-block-start: 0;
+	font-size: 1.25rem;
+}
+
+.editorial-field textarea {
+	padding: 0.75rem;
+	border-radius: 0.75rem;
+}
+
+.editorial-field :where(form-maxlength-progress) {
+	justify-self: end;
+	max-inline-size: 100%;
+	padding: 0.25rem 0.75rem;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	background: Canvas;
+	color: CanvasText;
+}
+
+@media (forced-colors: active) {
+	.editorial-field {
+		background: Canvas;
+		color: CanvasText;
+		border-color: CanvasText;
+	}
+}
