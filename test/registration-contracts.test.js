@@ -43,3 +43,20 @@ it('ships the registration declaration and describes every package entry point',
 		expect(module.exports.length).toBeGreaterThan(0);
 	}
 });
+
+it('identifies the native lang attribute origin in the manifest', () => {
+	const manifest = JSON.parse(readFileSync('custom-elements.json', 'utf8'));
+	const module = manifest.modules.find(
+		(module) => module.path === 'form-maxlength-progress.js',
+	);
+	const declaration = module.declarations.find(
+		(declaration) => declaration.name === 'FormMaxlengthProgressElement',
+	);
+	const lang = declaration.attributes.find(
+		(attribute) => attribute.name === 'lang',
+	);
+	expect(lang.inheritedFrom).toEqual({
+		name: 'HTMLElement',
+		package: 'global:',
+	});
+});
