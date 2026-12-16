@@ -1,0 +1,15 @@
+<div class="maxlength-field">
+	<label for="short-note">Note courte</label>
+	<textarea id="short-note" maxlength="40" rows="4"></textarea>
+	<form-maxlength-progress
+		for="short-note"
+		overrun="true"
+		description="{maxlength} caractères maximum"
+		label="{remaining} caractères restants"
+		label-one="{remaining} caractère restant"
+		overrun-label="{remaining} caractères en trop"
+		overrun-label-one="{remaining} caractère en trop"
+		limit-reached-message="Limite de caractères atteinte"
+		limit-exceeded-message="Limite de caractères dépassée"
+	></form-maxlength-progress>
+</div>

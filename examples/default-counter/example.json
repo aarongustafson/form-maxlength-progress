@@ -1,0 +1,19 @@
+{
+	"id": "default-counter",
+	"title": "Default counter",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example code 1",
+		"live": "Live example"
+	},
+	"live": { "html": "example.html" },
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L2-L4"]
+		}
+	]
+}

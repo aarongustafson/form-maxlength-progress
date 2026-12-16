@@ -1,0 +1,57 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-maxlength-progress",
+	"component": {
+		"package": "@aarongustafson/form-maxlength-progress",
+		"tagName": "form-maxlength-progress",
+		"registrationExport": "./define.js"
+	},
+	"styles": ["styles.css"],
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-maxlength-progress.js",
+		"custom-elements.json"
+	],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "<form-maxlength-progress> Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "content/introduction.html",
+			"notice": "content/fallback.html",
+			"registration": "content/register-local.html",
+			"sections": [
+				{ "example": "default-counter/example.json" },
+				{
+					"id": "input-beyond-limit",
+					"title": "Allow values beyond the limit",
+					"description": "content/overrun.html",
+					"examples": [
+						"paste-overrun/example.json",
+						"address-autofill/example.json"
+					]
+				},
+				{ "example": "authored-counter-progress/example.json" },
+				{ "example": "notification-events/example.json" },
+				{ "example": "profile-styling/example.json" },
+				{ "example": "french-translation/example.json" },
+				{ "example": "arabic-translation/example.json" }
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "form-maxlength-progress via esm.sh",
+			"eyebrow": "Web component / esm",
+			"registration": "esm-manual-registration/registration.html",
+			"sections": [{ "example": "esm-manual-registration/example.json" }]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "form-maxlength-progress via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"registration": "unpkg-definition-helper/registration.html",
+			"sections": [{ "example": "unpkg-definition-helper/example.json" }]
+		}
+	]
+}

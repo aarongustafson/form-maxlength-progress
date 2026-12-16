@@ -1,0 +1,12 @@
+<label for="summary">Summary</label>
+<input id="summary" maxlength="80" />
+<form-maxlength-progress
+	class="custom-progress"
+	for="summary"
+	counter="summary-count"
+	progress="summary-meter"
+	proximity-values="safe 0%, warning 60%, target 100%"
+>
+	<span><strong id="summary-count"></strong> left</span>
+	<progress id="summary-meter"></progress>
+</form-maxlength-progress>

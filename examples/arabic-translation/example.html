@@ -1,0 +1,23 @@
+<div class="maxlength-field">
+	<label for="arabic-note">ملاحظة قصيرة</label>
+	<textarea id="arabic-note" maxlength="40" rows="4"></textarea>
+	<form-maxlength-progress
+		for="arabic-note"
+		overrun="true"
+		description="اكتب نصًا لا يتجاوز {maxlength} حرفًا"
+		label="{remaining} حرف متبقٍ"
+		label-zero="لا أحرف متبقية"
+		label-one="حرف واحد متبقٍ"
+		label-two="حرفان متبقيان"
+		label-few="{remaining} أحرف متبقية"
+		label-many="{remaining} حرفًا متبقيًا"
+		overrun-label="{remaining} حرف زائد"
+		overrun-label-zero="لا أحرف زائدة"
+		overrun-label-one="حرف واحد زائد"
+		overrun-label-two="حرفان زائدان"
+		overrun-label-few="{remaining} أحرف زائدة"
+		overrun-label-many="{remaining} حرفًا زائدًا"
+		limit-reached-message="تم بلوغ الحد الأقصى للأحرف"
+		limit-exceeded-message="تم تجاوز الحد الأقصى للأحرف"
+	></form-maxlength-progress>
+</div>

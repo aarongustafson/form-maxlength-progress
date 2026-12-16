@@ -1,0 +1,19 @@
+{
+	"id": "address-autofill",
+	"title": "Keep a native limit for saved addresses",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Saved address example code",
+		"live": "Live example"
+	},
+	"live": { "html": "example.html" },
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L1", "L3-L10", "L12"]
+		}
+	]
+}

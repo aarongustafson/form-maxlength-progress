@@ -1,0 +1,25 @@
+{
+	"id": "profile-styling",
+	"title": "Custom CSS: a profile introduction",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example code 6",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html",
+		"styles": ["styles.css"]
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html"
+		},
+		{
+			"file": "styles.css",
+			"language": "css"
+		}
+	]
+}
