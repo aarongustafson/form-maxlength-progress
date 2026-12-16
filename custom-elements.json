@@ -212,6 +212,10 @@
 							"name": "lang",
 							"fieldName": "lang",
 							"type": { "text": "string" },
+							"inheritedFrom": {
+								"name": "HTMLElement",
+								"package": "global:"
+							},
 							"description": "Native language attribute; nearest host/ancestor lang controls plural selection and updates live without milestone notifications. Empty language uses runtime-default rules, not a more distant ancestor. Malformed tags warn once per effective-language change and use runtime-default rules; lang does not translate templates or localize numeric placeholders."
 						},
 						{
