@@ -87,3 +87,16 @@ Run `npm run format` before committing to ensure consistent formatting.
 ## License
 
 By contributing, you agree that your contributions will be licensed under the MIT License.
+
+## CI while drafting
+
+Draft pull requests run lint, unit tests, and declared type checks on Node.js 24.
+Marking a pull request ready for review runs the full supported Node.js matrix,
+coverage, and browser checks. Later pushes to a ready pull request, pushes to
+`main`, and manual CI runs also receive full verification.
+
+Lint runs once in the Node.js matrix. Node.js 22 runs the unit suite with coverage
+instead of running it twice. Superseded PR runs are cancelled, including when a
+pull request returns to draft; publication and deployment are unchanged. Skipped
+draft checks do not establish browser or release readiness. Wait for full checks
+on the final revision before merging.
