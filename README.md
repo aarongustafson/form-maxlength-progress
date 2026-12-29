@@ -507,6 +507,9 @@ without those APIs.
 
 ## Development
 
+Follow [the development setup](CONTRIBUTING.md#development-setup) for the
+required Node.js/npm versions and a clean dependency install.
+
 Edit demo content in [`examples/`](examples/README.md), then run
 `npm run examples:build`. The builder produces the three static demo pages,
 component-specific demo styles, the behavior entry point, and a versioned
@@ -526,7 +529,6 @@ Failed tests retain traces in `test-results/`, uploaded as
 network data, so review their contents before sharing.
 
 ```bash
-npm install
 npm run test:run
 npm run test:coverage
 npm run test:browser
