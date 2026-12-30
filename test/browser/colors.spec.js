@@ -160,15 +160,17 @@ test('all pages use component descriptions without duplicate authored help', asy
 		await expect(
 			page.getByRole('button', { name: 'Submit address' }),
 		).toHaveCount(0);
-		for (const section of await page.locator('.demo-section').all()) {
+		const pairs = page.locator('.code-demo-pair');
+		expect(await pairs.count()).toBeGreaterThan(0);
+		for (const pair of await pairs.all()) {
 			await expect(
-				section.locator(
-					'.code-demo-pair > tabbed-interface[data-demo-tabs] > :is(pre, micro-lighter)',
+				pair.locator(
+					':scope > tabbed-interface[data-demo-tabs] > :is(pre, micro-lighter)',
 				),
 			).toHaveCount(1);
 			await expect(
-				section.locator(
-					'.code-demo-pair > tabbed-interface[data-demo-tabs] > .demo',
+				pair.locator(
+					':scope > tabbed-interface[data-demo-tabs] > .demo',
 				),
 			).toHaveCount(1);
 		}
