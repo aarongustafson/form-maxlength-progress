@@ -30,6 +30,7 @@ async function fixture() {
 		'demo/code-examples.js',
 		'demo/example-behaviors.js',
 		'examples/catalog.json',
+		'examples/index.json',
 		'examples/notification-events/behavior.js',
 	];
 	for (const file of files) {
